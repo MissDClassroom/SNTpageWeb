@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNT – Créer ma première page Web</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --card: #21253a;
+      --accent: #5b8cff;
+      --accent2: #ff6b6b;
+      --accent3: #43e89e;
+      --text: #e8eaf0;
+      --muted: #8b90a8;
+      --code-bg: #0d1117;
+      --code-border: #2d3250;
+      --tag-color: #ffc04d;
+      --radius: 14px;
+      --step-done: #43e89e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* ── HEADER ── */
+    header {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 3rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Space Mono', monospace;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .35rem .9rem;
+      border-radius: 99px;
+      margin-bottom: 1.1rem;
+    }
+    header h1 {
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: .7rem;
+    }
+    header h1 span { color: var(--accent); }
+    header p.intro {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    /* ── PROGRESS BAR ── */
+    .progress-wrap {
+      max-width: 820px;
+      margin: 0 auto 2.8rem;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .8rem;
+      color: var(--muted);
+      margin-bottom: .5rem;
+      font-family: 'Space Mono', monospace;
+    }
+    .progress-bar-outer {
+      background: var(--card);
+      border-radius: 99px;
+      height: 8px;
+      overflow: hidden;
+    }
+    .progress-bar-inner {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent3));
+      border-radius: 99px;
+      transition: width .5s ease;
+      width: 0%;
+    }
+
+    /* ── STEPS ── */
+    .steps {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .step {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1.5px solid transparent;
+      transition: border-color .3s;
+      overflow: hidden;
+    }
+    .step.active { border-color: var(--accent); }
+    .step.done { border-color: var(--step-done); }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.4rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .step-num {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: background .3s, color .3s;
+    }
+    .step.done .step-num {
+      background: var(--step-done);
+      border-color: var(--step-done);
+      color: #0f1117;
+    }
+    .step-title {
+      flex: 1;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .step-subtitle {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: .15rem;
+      font-weight: 400;
+    }
+    .chevron {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform .3s;
+    }
+    .step.active .chevron { transform: rotate(180deg); color: var(--accent); }
+
+    .step-body {
+      display: none;
+      padding: 0 1.4rem 1.4rem;
+      border-top: 1px solid var(--code-border);
+      animation: fadeIn .25s ease;
+    }
+    .step.active .step-body { display: block; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── CONTENT INSIDE STEPS ── */
+    .step-body p {
+      margin-top: 1rem;
+      line-height: 1.7;
+      font-size: .97rem;
+    }
+    .step-body ul, .step-body ol {
+      margin: .8rem 0 .8rem 1.3rem;
+      line-height: 1.8;
+      font-size: .95rem;
+    }
+    .step-body li { margin-bottom: .3rem; }
+
+    /* tag pill */
+    .tag {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--tag-color);
+      background: rgba(255,192,77,.1);
+      border: 1px solid rgba(255,192,77,.3);
+      padding: .12rem .55rem;
+      border-radius: 6px;
+    }
+    .attr {
+      color: var(--accent3);
+      font-family: 'Space Mono', monospace;
+      font-size: .82rem;
+    }
+
+    /* code block */
+    pre {
+      background: var(--code-bg);
+      border: 1.5px solid var(--code-border);
+      border-radius: 10px;
+      padding: 1.1rem 1.3rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+      position: relative;
+    }
+    pre code {
+      font-family: 'Space Mono', monospace;
+      font-size: .83rem;
+      line-height: 1.7;
+      color: #c9d1e0;
+    }
+    .cm { color: #636d8a; }        /* commentaire */
+    .kw { color: var(--accent); }  /* balise */
+    .at { color: var(--accent3); } /* attribut */
+    .vl { color: var(--tag-color); } /* valeur */
+    .tx { color: #c9d1e0; }        /* texte */
+
+    /* copy button */
+    .copy-btn {
+      position: absolute;
+      top: .6rem; right: .7rem;
+      background: var(--card);
+      border: 1px solid var(--code-border);
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+      font-size: .7rem;
+      padding: .25rem .6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color .2s, border-color .2s;
+    }
+    .copy-btn:hover { color: var(--accent3); border-color: var(--accent3); }
+
+    /* info / warning boxes */
+    .box {
+      border-radius: 10px;
+      padding: .9rem 1.1rem;
+      margin: 1rem 0;
+      font-size: .93rem;
+      line-height: 1.65;
+    }
+    .box-info { background: rgba(91,140,255,.1); border-left: 3px solid var(--accent); }
+    .box-tip  { background: rgba(67,232,158,.1); border-left: 3px solid var(--accent3); }
+    .box-warn { background: rgba(255,107,107,.1); border-left: 3px solid var(--accent2); }
+    .box strong { display: block; margin-bottom: .3rem; }
+    .box-info strong { color: var(--accent); }
+    .box-tip  strong { color: var(--accent3); }
+    .box-warn strong { color: var(--accent2); }
+
+    /* result preview */
+    .preview {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      margin: 1rem 0;
+      color: #111;
+      font-family: serif;
+    }
+    .preview h1 { font-size: 1.6rem; margin-bottom: .3rem; }
+    .preview h2 { font-size: 1.1rem; font-weight: normal; color: #555; margin-bottom: .7rem; }
+    .preview p  { font-size: .95rem; line-height: 1.6; margin-bottom: .5rem; }
+    .preview .preview-label {
+      font-family: 'Space Mono', monospace;
+      font-size: .7rem;
+      color: var(--muted);
+      background: var(--card);
+      display: inline-block;
+      padding: .2rem .6rem;
+      border-radius: 6px;
+      margin-bottom: .6rem;
+    }
+
+    /* ── DONE BUTTON ── */
+    .done-btn {
+      margin-top: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      padding: .55rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .done-btn:hover { background: var(--accent); color: #fff; }
+    .step.done .done-btn { background: var(--step-done); border-color: var(--step-done); color: #0f1117; }
+
+    /* ── CONGRATS BANNER ── */
+    #congrats {
+      display: none;
+      max-width: 820px;
+      margin: 2rem auto 0;
+      background: linear-gradient(135deg, rgba(67,232,158,.15), rgba(91,140,255,.15));
+      border: 1.5px solid var(--step-done);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+    }
+    #congrats h2 { font-size: 1.5rem; margin-bottom: .6rem; }
+    #congrats p  { color: var(--muted); font-size: .97rem; line-height: 1.65; }
+    #congrats .emoji { font-size: 2.5rem; display: block; margin-bottom: .8rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: .78rem;
+      font-family: 'Space Mono', monospace;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">SNT · Seconde · Activité guidée</div>
+  <h1>Créer ma première <span>page Web</span></h1>
+  <p class="intro">Tu vas construire une vraie page HTML de A à Z, avec l'éditeur <strong>Brackets</strong>. Suis les étapes dans l'ordre et coche chacune quand tu as terminé.</p>
+
+  <div style="margin-top:1.6rem; background:#21253a; border:1.5px solid #ffc04d; border-radius:14px; padding:1.4rem 1.6rem; text-align:left; max-width:660px; margin-left:auto; margin-right:auto;">
+    <div style="font-family:'Space Mono',monospace; font-size:.75rem; font-weight:700; color:#ffc04d; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.8rem;">📋 Avant de commencer — Prépare ton projet sur papier</div>
+
+    <p style="font-size:.95rem; line-height:1.7; color:#e8eaf0; margin-bottom:.9rem;">
+      Avant de toucher à Brackets, prends une feuille et remplis ce plan. Tu devras le montrer à ton professeur avant de démarrer.
+    </p>
+
+    <div style="background:#0d1117; border:1px solid #2d3250; border-radius:10px; padding:1rem 1.2rem; font-size:.9rem; color:#c9d1e0; line-height:2; margin-bottom:1rem;">
+      <div>📌 <strong style="color:#ffc04d;">Mon sujet :</strong> ___________________________________</div>
+      <div>🏷️ <strong style="color:#ffc04d;">Le titre de ma page :</strong> ____________________________</div>
+      <div style="margin-top:.4rem;"><strong style="color:#ffc04d;">Mes paragraphes (chapitres) — ce que je vais développer :</strong></div>
+      <div style="padding-left:1rem; color:#8b90a8;">
+        1. _______________________________________________<br>
+        2. _______________________________________________<br>
+        3. _______________________________________________<br>
+        <span style="font-size:.8rem;">(ajoute d'autres lignes si nécessaire)</span>
+      </div>
+      <div style="margin-top:.4rem;">🖼️ <strong style="color:#ffc04d;">Images que je vais chercher :</strong> ____________________</div>
+      <div style="margin-top:.4rem; border-top:1px solid #2d3250; padding-top:.6rem;">
+        <div>🔗 <strong style="color:#ffc04d;">Sites consultés pour me documenter</strong> <span style="font-size:.8rem; color:#ff6b6b;">(⚠️ note-les dès maintenant — tu en auras besoin pour la sitographie)</span></div>
+        <div style="padding-left:1rem; color:#8b90a8; margin-top:.2rem;">
+          1. _______________________________________________<br>
+          2. _______________________________________________<br>
+          3. _______________________________________________<br>
+          <span style="font-size:.8rem;">Copie l'adresse complète depuis la barre du navigateur (https://…)</span>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:.92rem; line-height:1.65; color:#ff6b6b; margin-bottom:.4rem;">
+      ✗ <strong>Ne sont pas acceptés :</strong> pages de propagande, placement de produit commercial, pages dédiées uniquement à une équipe de foot ou à une célébrité sans apport informatif réel, contenu choquant ou hors-sujet.
+    </p>
+    <p style="font-size:.92rem; line-height:1.65; color:#43e89e;">
+      ✓ <strong>Exemples valides :</strong> « L'histoire d'Internet », « Tout savoir sur les mangas », « La parfumerie à Grasse », « Comment fonctionne un moteur de voiture », « Les requins : mythes et réalités », « L'histoire du hip-hop », « Les jeux vidéo indépendants », « Le changement climatique expliqué »…
+    </p>
+  </div>
+
+  <!-- ══ GRILLE D'ÉVALUATION INLINE ══ -->
+  <div style="margin-top:1.6rem; max-width:660px; margin-left:auto; margin-right:auto; text-align:left;">
+    <div style="font-family:'Space Mono',monospace; font-size:.73rem; font-weight:700; color:#5b8cff; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.9rem; text-align:center;">📊 Comment sera notée ta page — à lire avant de commencer</div>
+
+    <div style="background:#0d1117; border-radius:10px; padding:.85rem 1.1rem; margin-bottom:.9rem; font-size:.85rem; color:#8b90a8; line-height:1.65; text-align:center;">
+      Suivre le guide = <strong style="color:#5b8cff;">8 pts</strong> au maximum. Les <strong style="color:#ffc04d;">22 pts restants</strong> récompensent ce que <em>toi</em> tu apportes. Total sur 30, ramené sur 20.
+    </div>
+
+    <!-- Partie 1 -->
+    <div style="background:rgba(91,140,255,.08); border:1px solid rgba(91,140,255,.25); border-radius:10px 10px 0 0; padding:.55rem 1rem;">
+      <span style="font-family:'Space Mono',monospace; font-size:.7rem; font-weight:700; color:#5b8cff; text-transform:uppercase; letter-spacing:.08em;">Partie 1 — Technique · /8</span>
+      <span style="font-size:.78rem; color:#8b90a8; margin-left:.6rem;">Soit ça fonctionne, soit ça ne fonctionne pas.</span>
+    </div>
+    <table style="width:100%; border-collapse:collapse; font-size:.83rem; margin-bottom:.9rem;">
+      <tbody>
+        <tr style="border-bottom:1px solid #2d3250;">
+          <td style="padding:.45rem .9rem; color:#c9d1e0; background:#21253a;">Structure HTML valide</td>
+          <td style="padding:.45rem .7rem; text-align:center; color:#5b8cff; font-weight:800; background:#21253a; white-space:nowrap;">1 pt</td>
+          <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem; background:#21253a;">DOCTYPE, html, head, body — toutes balises fermées.</td>
+        </tr>
+        <tr style="border-bottom:1px solid #2d3250;">
+          <td style="padding:.45rem .9rem; color:#c9d1e0;">Titres h1 et h2</td>
+          <td style="padding:.45rem .7rem; text-align:center; color:#5b8cff; font-weight:800; white-space:nowrap;">1 pt</td>
+          <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem;">Au moins un h1 et un h2 visibles et pertinents.</td>
+        </tr>
+        <tr style="border-bottom:1px solid #2d3250;">
+          <td style="padding:.45rem .9rem; color:#c9d1e0; background:#21253a;">Paragraphes de texte</td>
+          <td style="padding:.45rem .7rem; text-align:center; color:#5b8cff; font-weight:800; background:#21253a; white-space:nowrap;">1 pt</td>
+          <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem; background:#21253a;">Au moins 2 &lt;p&gt; avec du vrai texte.</td>
+        </tr>
+        <tr style="border-bottom:1px solid #2d3250;">
+          <td style="padding:.45rem .9rem; color:#c9d1e0;">Liste présente</td>
+          <td style="padding:.45rem .7rem; text-align:center; color:#5b8cff; font-weight:800; white-space:nowrap;">1 pt</td>
+          <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem;">&lt;ul&gt; ou &lt;ol&gt; avec au moins 3 &lt;li&gt;.</td>
+        </tr>
+        <tr style="border-bottom:1px solid #2d3250;">
+          <td style="padding:.45rem .9rem; color:#c9d1e0; background:#21253a;">Image qui s'affiche</td>
+          <td style="padding:.45rem .7rem; text-align:center; color:#5b8cff; font-weight:800; background:#21253a; white-space:nowrap;">1 pt</td>
+          <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem; background:#21253a;">Fichier dans le dossier, src correct, alt renseigné.</td>
+        </tr>
+        <tr style="border-bottom:1px solid #2d3250;">
+          <td style="padding:.45rem .9rem; color:#c9d1e0;">Source de l'image citée</td>
+          <td style="padding:.45rem .7rem; text-align:center; color:#ff6b6b; font-weight:800; white-space:nowrap;">1 pt</td>
+          <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem;">&lt;p&gt;Source : …&lt;/p&gt; sous chaque image. <strong style="color:#ff6b6b;">0 si absent.</strong></td>
+        </tr>
+        <tr style="border-bottom:1px solid #2d3250;">
+          <td style="padding:.45rem .9rem; color:#c9d1e0; background:#21253a;">Lien hypertexte fonctionnel</td>
+          <td style="padding:.45rem .7rem; text-align:center; color:#5b8cff; font-weight:800; background:#21253a; white-space:nowrap;">1 pt</td>
+          <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem; background:#21253a;">Au moins un &lt;a href="https://…"&gt; qui s'ouvre.</td>
+        </tr>
+        <tr>
+          <td style="padding:.45rem .9rem; color:#c9d1e0;">Fichier index.html dans Mon Site Web</td>
+          <td style="padding:.45rem .7rem; text-align:center; color:#5b8cff; font-weight:800; white-space:nowrap;">1 pt</td>
+          <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem;">Nom et dossier corrects.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Partie 2 -->
+    <div style="background:rgba(255,192,77,.08); border:1px solid rgba(255,192,77,.25); border-radius:10px 10px 0 0; padding:.55rem 1rem;">
+      <span style="font-family:'Space Mono',monospace; font-size:.7rem; font-weight:700; color:#ffc04d; text-transform:uppercase; letter-spacing:.08em;">Partie 2 — Prise de risque &amp; qualité · /22</span>
+      <span style="font-size:.78rem; color:#8b90a8; margin-left:.6rem;">Ce que le guide ne peut pas faire à ta place.</span>
+    </div>
+    <table style="width:100%; border-collapse:collapse; font-size:.83rem; margin-bottom:.9rem;">
+      <tbody>
+        <tr style="border-bottom:1px solid #2d3250;">
+          <td style="padding:.45rem .9rem; color:#c9d1e0; background:#21253a;">Sujet : intérêt &amp; ambition</td>
+          <td style="padding:.45rem .7rem; text-align:center; color:#ffc04d; font-weight:800; background:#21253a; white-space:nowrap;">3 pts</td>
+          <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem; background:#21253a;">Le sujet sort du premier résultat Google. Le lecteur apprend vraiment quelque chose.</td>
+        </tr>
+        <tr style="border-bottom:1px solid #2d3250;">
+          <td style="padding:.45rem .9rem; color:#c9d1e0;">Texte personnel — pas de plagiat</td>
+          <td style="padding:.45rem .7rem; text-align:center; color:#ff6b6b; font-weight:800; white-space:nowrap;">4 pts</td>
+          <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem;">Texte rédigé par l'élève dans ses propres mots. Copier-coller avéré → <strong style="color:#ff6b6b;">0 sur ce critère.</strong></td>
+        </tr>
+        <tr style="border-bottom:1px solid #2d3250;">
+          <td style="padding:.45rem .9rem; color:#c9d1e0; background:#21253a;">Cohérence &amp; organisation</td>
+          <td style="padding:.45rem .7rem; text-align:center; color:#ffc04d; font-weight:800; background:#21253a; white-space:nowrap;">3 pts</td>
+          <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem; background:#21253a;">La page se lit dans un ordre logique, les images illustrent le propos.</td>
+        </tr>
+        <tr style="border-bottom:1px solid #2d3250;">
+          <td style="padding:.45rem .9rem; color:#c9d1e0;">Rajouts personnels &amp; initiative</td>
+          <td style="padding:.45rem .7rem; text-align:center; color:#ffc04d; font-weight:800; white-space:nowrap;">4 pts</td>
+          <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem;">L'élève a fait plus que demandé : contenu enrichi, section originale, balises non vues en cours.</td>
+        </tr>
+        <tr style="border-bottom:1px solid #2d3250;">
+          <td style="padding:.45rem .9rem; color:#c9d1e0; background:#21253a;">Style &amp; soin général</td>
+          <td style="padding:.45rem .7rem; text-align:center; color:#ffc04d; font-weight:800; background:#21253a; white-space:nowrap;">3 pts</td>
+          <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem; background:#21253a;">La page donne envie d'être lue. Images soignées, texte bien découpé, rien de bâclé.</td>
+        </tr>
+        <tr style="border-bottom:1px solid #2d3250;">
+          <td style="padding:.45rem .9rem; color:#c9d1e0;">Qualité rédactionnelle</td>
+          <td style="padding:.45rem .7rem; text-align:center; color:#ffc04d; font-weight:800; white-space:nowrap;">2 pts</td>
+          <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem;">Phrases correctes, pas de fautes grossières, vocabulaire adapté au sujet. Le texte se lit bien à voix haute.</td>
+        </tr>
+        <tr>
+          <td style="padding:.45rem .9rem; color:#c9d1e0; background:#21253a;">Deuxième page liée (édito + sitographie)</td>
+          <td style="padding:.45rem .7rem; text-align:center; color:#ffc04d; font-weight:800; background:#21253a; white-space:nowrap;">3 pts</td>
+          <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem; background:#21253a;">Une page <em>page2.html</em> accessible depuis la page principale, contenant : un édito (pourquoi ce sujet) + une sitographie avec liens cliquables vers les sources consultées.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Total -->
+    <div style="background:#21253a; border:1px solid #2d3250; border-radius:10px; padding:.7rem 1rem; display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-weight:800; color:#e8eaf0; font-size:.95rem;">TOTAL</span>
+      <span style="font-family:'Space Mono',monospace; font-weight:800; color:#ffc04d; font-size:1.15rem;">30 pts → ramené sur 20</span>
+    </div>
+    <div style="margin-top:.6rem; background:#0d1117; border-radius:8px; padding:.65rem 1rem; font-size:.8rem; color:#8b90a8; line-height:1.6;">
+      Le barème est noté sur 30 (8 technique + 22 prise de risque) et ramené sur 20 au moment de la saisie. Cela permet de mieux distinguer les niveaux dans la partie qualitative.
+    </div>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>Progression</span>
+    <span id="prog-text">0 / 9</span>
+  </div>
+  <div class="progress-bar-outer">
+    <div class="progress-bar-inner" id="prog-bar"></div>
+  </div>
+</div>
+
+<div class="steps" id="steps-container">
+
+  <!-- ══ ÉTAPE 0 ══ -->
+  <div class="step active" data-step="0">
+    <div class="step-header" onclick="toggleStep(0)">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Préparer ton espace de travail</div>
+        <div class="step-subtitle">Créer le dossier, ouvrir Brackets</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="step-body">
+      <p>Avant d'écrire la moindre ligne de code, il faut organiser tes fichiers et préparer ton environnement de travail.</p>
+
+      <p><strong>1 — Créer le dossier de travail</strong></p>
+      <ol>
+        <li>Ouvre l'<strong>Explorateur de fichiers</strong> et va dans ton espace personnel (ta session).</li>
+        <li>Crée un nouveau dossier que tu appelles exactement : <strong>Mon Site Web</strong></li>
+      </ol>
+
+      <p><strong>2 — Ouvrir Brackets</strong></p>
+      <ol>
+        <li>Brackets se trouve dans le dossier <strong>Programmation</strong> sur le poste. Lance-le.</li>
+        <li>Dans Brackets, fais <em>Fichier → Nouveau</em> pour créer un fichier vide.</li>
+        <li>Enregistre-le immédiatement : <em>Fichier → Enregistrer sous…</em>, navigue jusqu'à ton dossier <strong>Mon Site Web</strong> et nomme le fichier <strong>index.html</strong>.</li>
+      </ol>
+
+      <div class="box box-info">
+        <strong>📁 Pourquoi « index.html » ?</strong>
+        C'est le nom que les navigateurs cherchent en premier dans un dossier. C'est la convention universelle pour la page d'accueil d'un site.
+      </div>
+
+      <p><strong>3 — Ouvrir la page dans le navigateur</strong></p>
+      <ol>
+        <li>Dans l'Explorateur de fichiers, navigue jusqu'à <strong>Mon Site Web</strong>.</li>
+        <li>Double-clique sur <strong>index.html</strong> pour l'ouvrir dans le navigateur.</li>
+      </ol>
+
+      <div class="box box-warn">
+        <strong>🔄 Le cycle de travail à retenir ABSOLUMENT</strong>
+        Notre version de Brackets n'a pas d'aperçu automatique. À chaque modification, tu dois :<br><br>
+        <strong>1.</strong> Écrire ou modifier ton code dans Brackets<br>
+        <strong>2.</strong> Sauvegarder avec <kbd style="background:#0d1117;border:1px solid #444;padding:.1rem .4rem;border-radius:4px;font-family:monospace;">Ctrl + S</kbd><br>
+        <strong>3.</strong> Aller dans le navigateur et recharger avec <kbd style="background:#0d1117;border:1px solid #444;padding:.1rem .4rem;border-radius:4px;font-family:monospace;">F5</kbd><br><br>
+        Si tu ne vois pas tes modifications → tu as oublié Ctrl+S ou F5 !
+      </div>
+
+      <div class="box box-tip">
+        <strong>🖥️ Astuce : double fenêtre côte à côte</strong>
+        Pour travailler efficacement, mets Brackets à gauche et le navigateur à droite :<br><br>
+        • Clique sur la barre de titre de Brackets, maintiens enfoncé <kbd style="background:#0d1117;border:1px solid #444;padding:.1rem .4rem;border-radius:4px;font-family:monospace;">⊞ Win</kbd> + <kbd style="background:#0d1117;border:1px solid #444;padding:.1rem .4rem;border-radius:4px;font-family:monospace;">←</kbd> → il se cale à gauche<br>
+        • Clique sur la barre de titre du navigateur, puis <kbd style="background:#0d1117;border:1px solid #444;padding:.1rem .4rem;border-radius:4px;font-family:monospace;">⊞ Win</kbd> + <kbd style="background:#0d1117;border:1px solid #444;padding:.1rem .4rem;border-radius:4px;font-family:monospace;">→</kbd> → il se cale à droite<br><br>
+        Tu pourras coder et voir le résultat sans changer de fenêtre.
+      </div>
+
+      <button class="done-btn" onclick="markDone(0)">✓ Étape terminée</button>
+    </div>
+  </div>
+
+  <!-- ══ ÉTAPE 1 ══ -->
+  <div class="step" data-step="1">
+    <div class="step-header" onclick="toggleStep(1)">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">La structure de base d'une page HTML</div>
+        <div class="step-subtitle">Les balises obligatoires</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="step-body">
+      <p>Toute page HTML commence par un squelette. Copie ce code dans ton fichier <strong>index.html</strong>, puis sauvegarde (<em>Ctrl+S</em>).</p>
+
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="cm">&lt;!-- Déclaration : c'est un fichier HTML5 --&gt;</span>
+<span class="kw">&lt;!DOCTYPE html&gt;</span>
+<span class="kw">&lt;html</span> <span class="at">lang</span>=<span class="vl">"fr"</span><span class="kw">&gt;</span>
+
+  <span class="kw">&lt;head&gt;</span>
+    <span class="cm">&lt;!-- Encodage des caractères (accents, etc.) --&gt;</span>
+    <span class="kw">&lt;meta</span> <span class="at">charset</span>=<span class="vl">"UTF-8"</span><span class="kw">&gt;</span>
+    <span class="cm">&lt;!-- Titre affiché dans l'onglet du navigateur --&gt;</span>
+    <span class="kw">&lt;title&gt;</span><span class="tx">Mon premier site</span><span class="kw">&lt;/title&gt;</span>
+  <span class="kw">&lt;/head&gt;</span>
+
+  <span class="kw">&lt;body&gt;</span>
+    <span class="cm">&lt;!-- Ici tu mettras tout ce qui est visible --&gt;</span>
+  <span class="kw">&lt;/body&gt;</span>
+
+<span class="kw">&lt;/html&gt;</span></code></pre>
+
+      <p><strong>Ce que font ces balises :</strong></p>
+      <ul>
+        <li><span class="tag">&lt;html&gt;</span> → enveloppe toute la page</li>
+        <li><span class="tag">&lt;head&gt;</span> → informations <em>sur</em> la page (non affichées)</li>
+        <li><span class="tag">&lt;title&gt;</span> → texte visible dans l'onglet du navigateur</li>
+        <li><span class="tag">&lt;body&gt;</span> → tout ce que l'utilisateur voit</li>
+      </ul>
+
+      <div class="box box-warn">
+        <strong>⚠️ Règle d'or</strong>
+        Chaque balise ouvrante <span class="tag">&lt;balise&gt;</span> doit être fermée par <span class="tag">&lt;/balise&gt;</span>. Sauf quelques exceptions comme <span class="tag">&lt;meta&gt;</span> et <span class="tag">&lt;img&gt;</span>.
+      </div>
+
+      <p>Sauvegarde (<em>Ctrl+S</em>), puis va dans le navigateur et appuie sur <em>F5</em> pour recharger. Tu devrais voir une page blanche — c'est normal, le <em>body</em> est encore vide !</p>
+
+      <button class="done-btn" onclick="markDone(1)">✓ Étape terminée</button>
+    </div>
+  </div>
+
+  <!-- ══ ÉTAPE 2 ══ -->
+  <div class="step" data-step="2">
+    <div class="step-header" onclick="toggleStep(2)">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Ajouter un titre et un sous-titre</div>
+        <div class="step-subtitle">Balises &lt;h1&gt; et &lt;h2&gt;</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="step-body">
+      <p>HTML propose 6 niveaux de titres : de <span class="tag">&lt;h1&gt;</span> (le plus grand) à <span class="tag">&lt;h6&gt;</span> (le plus petit). On utilise ici les deux premiers.</p>
+
+      <p>Dans ton <span class="tag">&lt;body&gt;</span>, remplace le commentaire par :</p>
+
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="kw">&lt;h1&gt;</span><span class="tx">Bienvenue sur mon site !</span><span class="kw">&lt;/h1&gt;</span>
+<span class="kw">&lt;h2&gt;</span><span class="tx">Mon premier projet web en SNT</span><span class="kw">&lt;/h2&gt;</span></code></pre>
+
+      <div class="box box-tip">
+        <strong>💡 À toi de personnaliser !</strong>
+        Remplace le texte par le <strong>titre de ton sujet</strong>. C'est ta page : elle doit parler de ton thème choisi dès le début.
+      </div>
+
+      <p>Sauvegarde (<strong>Ctrl+S</strong>), bascule sur le navigateur et recharge (<strong>F5</strong>). Voilà ce que tu dois voir :</p>
+
+      <div class="preview">
+        <div class="preview-label">Aperçu navigateur</div>
+        <h1>Bienvenue sur mon site !</h1>
+        <h2>Mon premier projet web en SNT</h2>
+      </div>
+
+      <button class="done-btn" onclick="markDone(2)">✓ Étape terminée</button>
+    </div>
+  </div>
+
+  <!-- ══ ÉTAPE 3 ══ -->
+  <div class="step" data-step="3">
+    <div class="step-header" onclick="toggleStep(3)">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title">Ajouter des paragraphes</div>
+        <div class="step-subtitle">Balise &lt;p&gt; et mise en forme basique</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="step-body">
+      <p>La balise <span class="tag">&lt;p&gt;</span> crée un <strong>paragraphe</strong>. C'est la balise la plus utilisée pour afficher du texte.</p>
+
+      <div class="box box-warn">
+        <strong>✏️ Interdiction de copier-coller depuis Wikipedia ou tout autre site</strong>
+        Les textes que tu mets sur ta page doivent être <strong>écrits par toi</strong>. Copier-coller un texte sans l'avoir rédigé, c'est du <strong>plagiat</strong> — c'est interdit et sanctionnable au même titre qu'une triche en contrôle. Les droits d'auteur s'appliquent aux textes publiés sur Internet comme dans les livres. Tu peux t'inspirer de sources pour comprendre un sujet, mais tu dois ensuite reformuler dans tes propres mots.
+      </div>
+
+      <p>Ajoute ces lignes <strong>après</strong> ton <span class="tag">&lt;h2&gt;</span> :</p>
+
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="kw">&lt;p&gt;</span><span class="tx">Je suis élève en Seconde. Cette page a été créée
+lors de mon cours de SNT (Sciences Numériques et Technologie).</span><span class="kw">&lt;/p&gt;</span>
+
+<span class="kw">&lt;p&gt;</span><span class="tx">Le HTML est un langage de <span class="kw">&lt;strong&gt;</span>balisage<span class="kw">&lt;/strong&gt;</span>.
+Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
+
+<span class="kw">&lt;p&gt;</span><span class="tx">Mon sujet préféré est <span class="kw">&lt;em&gt;</span>à compléter<span class="kw">&lt;/em&gt;</span>.</span><span class="kw">&lt;/p&gt;</span></code></pre>
+
+      <p><strong>Nouvelles balises :</strong></p>
+      <ul>
+        <li><span class="tag">&lt;strong&gt;</span> → met le texte en <strong>gras</strong> (important)</li>
+        <li><span class="tag">&lt;em&gt;</span> → met le texte en <em>italique</em> (emphase)</li>
+      </ul>
+
+      <div class="preview">
+        <div class="preview-label">Aperçu navigateur</div>
+        <h1>Bienvenue sur mon site !</h1>
+        <h2>Mon premier projet web en SNT</h2>
+        <p>Je suis élève en Seconde. Cette page a été créée lors de mon cours de SNT.</p>
+        <p>Le HTML est un langage de <strong>balisage</strong>. Il structure le contenu d'une page web.</p>
+        <p>Mon sujet préféré est <em>à compléter</em>.</p>
+      </div>
+
+      <button class="done-btn" onclick="markDone(3)">✓ Étape terminée</button>
+    </div>
+  </div>
+
+  <!-- ══ ÉTAPE 4 ══ -->
+  <div class="step" data-step="4">
+    <div class="step-header" onclick="toggleStep(4)">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-title">Ajouter une liste</div>
+        <div class="step-subtitle">Balises &lt;ul&gt;, &lt;ol&gt; et &lt;li&gt;</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="step-body">
+      <p>HTML propose deux types de listes :</p>
+      <ul>
+        <li><span class="tag">&lt;ul&gt;</span> → liste <strong>non ordonnée</strong> (puces •)</li>
+        <li><span class="tag">&lt;ol&gt;</span> → liste <strong>ordonnée</strong> (numérotée 1, 2, 3…)</li>
+      </ul>
+      <p>Chaque élément de liste est encadré par <span class="tag">&lt;li&gt;</span>.</p>
+
+      <p>Ajoute ce code après tes paragraphes :</p>
+
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="kw">&lt;h2&gt;</span><span class="tx">Ce que j'ai appris en SNT</span><span class="kw">&lt;/h2&gt;</span>
+<span class="kw">&lt;ul&gt;</span>
+  <span class="kw">&lt;li&gt;</span><span class="tx">Le fonctionnement d'Internet</span><span class="kw">&lt;/li&gt;</span>
+  <span class="kw">&lt;li&gt;</span><span class="tx">Les données et leur représentation</span><span class="kw">&lt;/li&gt;</span>
+  <span class="kw">&lt;li&gt;</span><span class="tx">La création de pages web en HTML</span><span class="kw">&lt;/li&gt;</span>
+<span class="kw">&lt;/ul&gt;</span></code></pre>
+
+      <div class="box box-tip">
+        <strong>💡 Pour aller plus loin</strong>
+        Essaie de remplacer <span class="tag">&lt;ul&gt;</span> par <span class="tag">&lt;ol&gt;</span> pour voir la différence. N'oublie pas de changer aussi la balise fermante !
+      </div>
+
+      <button class="done-btn" onclick="markDone(4)">✓ Étape terminée</button>
+    </div>
+  </div>
+
+  <!-- ══ ÉTAPE 5 ══ -->
+  <div class="step" data-step="5">
+    <div class="step-header" onclick="toggleStep(5)">
+      <div class="step-num">6</div>
+      <div>
+        <div class="step-title">Insérer une image</div>
+        <div class="step-subtitle">Balise &lt;img&gt;, attributs src et alt</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="step-body">
+      <p>Pour afficher une image, il faut d'abord qu'elle soit dans ton dossier <strong>Mon Site Web</strong>. Voici la marche à suivre :</p>
+
+      <ol>
+        <li>Trouve une image libre de droits (voir ci-dessous).</li>
+        <li>Fais un <em>clic droit → Enregistrer l'image sous…</em></li>
+        <li>Enregistre-la directement dans le dossier <strong>Mon Site Web</strong>.</li>
+        <li>Donne-lui un nom simple, sans espaces ni accents : par exemple <strong>photo.jpg</strong></li>
+        <li><strong>Note l'adresse du site source</strong> — tu en auras besoin pour citer l'origine.</li>
+      </ol>
+
+      <div class="box box-warn">
+        <strong>⚠️ Attention aux espaces dans les noms de fichiers !</strong>
+        Un nom comme « ma photo.jpg » peut causer des problèmes. Utilise toujours des noms sans espaces : <strong>ma_photo.jpg</strong> ou <strong>maphoto.jpg</strong>.
+      </div>
+
+      <div class="box box-warn">
+        <strong>© Droits d'auteur sur les images — obligation de citer la source</strong>
+        Une image trouvée sur Internet n'est pas libre d'utilisation par défaut. Tu dois :<br><br>
+        1. Utiliser uniquement des images avec une licence qui l'autorise (voir ci-dessous).<br>
+        2. <strong>Citer obligatoirement la source</strong> sous l'image dans ta page HTML.
+      </div>
+
+      <p>Ajoute cette balise dans ton <span class="tag">&lt;body&gt;</span>, <strong>avec la légende de source</strong> :</p>
+
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="kw">&lt;img</span> <span class="at">src</span>=<span class="vl">"photo.jpg"</span> <span class="at">alt</span>=<span class="vl">"Description de l'image"</span> <span class="at">width</span>=<span class="vl">"400"</span><span class="kw">&gt;</span>
+<span class="kw">&lt;p&gt;</span><span class="tx">Source : Pixabay – https://pixabay.com/fr/photos/...</span><span class="kw">&lt;/p&gt;</span></code></pre>
+
+      <p><strong>Les attributs de <span class="tag">&lt;img&gt;</span> :</strong></p>
+      <ul>
+        <li><span class="attr">src</span> → le <strong>chemin</strong> vers le fichier image (dans le même dossier ici)</li>
+        <li><span class="attr">alt</span> → texte de remplacement si l'image ne charge pas — indispensable pour l'accessibilité</li>
+        <li><span class="attr">width</span> → largeur en pixels (la hauteur s'adapte automatiquement)</li>
+      </ul>
+
+      <p><strong>Modifier la taille :</strong> c'est l'attribut <span class="attr">width</span> qui contrôle la largeur. La hauteur se recalcule seule pour ne pas déformer l'image.</p>
+
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="cm">&lt;!-- Image petite (100px) --&gt;</span>
+<span class="kw">&lt;img</span> <span class="at">src</span>=<span class="vl">"photo.jpg"</span> <span class="at">alt</span>=<span class="vl">"Description"</span> <span class="at">width</span>=<span class="vl">"100"</span><span class="kw">&gt;</span>
+
+<span class="cm">&lt;!-- Image moyenne (400px) --&gt;</span>
+<span class="kw">&lt;img</span> <span class="at">src</span>=<span class="vl">"photo.jpg"</span> <span class="at">alt</span>=<span class="vl">"Description"</span> <span class="at">width</span>=<span class="vl">"400"</span><span class="kw">&gt;</span>
+
+<span class="cm">&lt;!-- Image large (800px) --&gt;</span>
+<span class="kw">&lt;img</span> <span class="at">src</span>=<span class="vl">"photo.jpg"</span> <span class="at">alt</span>=<span class="vl">"Description"</span> <span class="at">width</span>=<span class="vl">"800"</span><span class="kw">&gt;</span>
+
+<span class="cm">&lt;!-- En pourcentage : s'adapte à la largeur de la fenêtre --&gt;</span>
+<span class="kw">&lt;img</span> <span class="at">src</span>=<span class="vl">"photo.jpg"</span> <span class="at">alt</span>=<span class="vl">"Description"</span> <span class="at">width</span>=<span class="vl">"50%"</span><span class="kw">&gt;</span></code></pre>
+
+      <div class="box box-tip">
+        <strong>💡 Pixels ou pourcentage ?</strong>
+        En pixels (<code>width="400"</code>), la taille est fixe. En pourcentage (<code>width="50%"</code>), l'image occupe la moitié de la fenêtre — elle se redimensionne si on change la taille du navigateur. Pour une image pleine largeur : <code>width="100%"</code>.
+      </div>
+
+      <div class="box box-warn">
+        <strong>© Droits d'auteur sur les images — citation de la source obligatoire</strong>
+        Une image trouvée sur Internet appartient à quelqu'un. On ne vole pas. Tu dois <strong>citer impérativement la source</strong> sous chaque image dans ta page HTML — le nom du site et l'URL de la page où tu l'as trouvée.
+      </div>
+
+      <div class="box box-info">
+        <strong>📂 Si l'image est dans un sous-dossier</strong>
+        Si tu crées un sous-dossier <em>images/</em> dans <em>Mon Site Web</em>, le chemin devient : <code>src="images/photo.jpg"</code>
+      </div>
+
+      <p>Sauvegarde (<strong>Ctrl+S</strong>), bascule sur le navigateur et recharge (<strong>F5</strong>).</p>
+
+      <button class="done-btn" onclick="markDone(5)">✓ Étape terminée</button>
+    </div>
+  </div>
+
+  <!-- ══ ÉTAPE 6 ══ -->
+  <div class="step" data-step="6">
+    <div class="step-header" onclick="toggleStep(6)">
+      <div class="step-num">7</div>
+      <div>
+        <div class="step-title">Insérer un lien vers une page web</div>
+        <div class="step-subtitle">Balise &lt;a&gt; et attribut href</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="step-body">
+      <p>Un lien hypertexte permet de renvoyer le visiteur vers une autre page web, en un clic. C'est la base du Web : tout est connecté par des liens.</p>
+
+      <p>La balise utilisée est <span class="tag">&lt;a&gt;</span> (pour <em>anchor</em> = ancre). Elle s'utilise ainsi :</p>
+
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="kw">&lt;a</span> <span class="at">href</span>=<span class="vl">"https://www.exemple.fr"</span><span class="kw">&gt;</span><span class="tx">Texte cliquable</span><span class="kw">&lt;/a&gt;</span></code></pre>
+
+      <p><strong>Décortiquons cette balise :</strong></p>
+      <ul>
+        <li><span class="attr">href</span> → l'adresse de la page de destination (commence toujours par <code>https://</code>)</li>
+        <li>Le texte entre <span class="tag">&lt;a&gt;</span> et <span class="tag">&lt;/a&gt;</span> → ce que l'utilisateur voit et clique</li>
+      </ul>
+
+      <p>Ajoute une section "Pour en savoir plus" à ta page, avec un ou deux liens vers des sites en rapport avec ton sujet :</p>
+
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="kw">&lt;h2&gt;</span><span class="tx">Pour en savoir plus</span><span class="kw">&lt;/h2&gt;</span>
+<span class="kw">&lt;p&gt;</span>
+  <span class="kw">&lt;a</span> <span class="at">href</span>=<span class="vl">"https://www.exemple.fr"</span><span class="kw">&gt;</span><span class="tx">Nom du site de référence</span><span class="kw">&lt;/a&gt;</span>
+<span class="kw">&lt;/p&gt;</span>
+<span class="kw">&lt;p&gt;</span>
+  <span class="kw">&lt;a</span> <span class="at">href</span>=<span class="vl">"https://www.autresite.fr"</span><span class="kw">&gt;</span><span class="tx">Un deuxième lien utile</span><span class="kw">&lt;/a&gt;</span>
+<span class="kw">&lt;/p&gt;</span></code></pre>
+
+      <div class="box box-tip">
+        <strong>💡 Ouvrir le lien dans un nouvel onglet</strong>
+        Par défaut, le lien remplace ta page. Pour l'ouvrir dans un <strong>nouvel onglet</strong>, ajoute l'attribut <span class="attr">target</span> :
+        <br><br>
+        <code style="font-family:'Space Mono',monospace; font-size:.82rem;">&lt;a href="https://..." <span style="color:var(--accent3)">target="_blank"</span>&gt;Texte&lt;/a&gt;</code>
+      </div>
+
+      <div class="box box-info">
+        <strong>🔗 Un lien = une URL complète</strong>
+        L'adresse doit être copiée depuis la barre du navigateur, avec le <code>https://</code> au début. Un lien incomplet comme <code>www.site.fr</code> sans le <code>https://</code> ne fonctionnera pas.
+      </div>
+
+      <div class="box box-warn">
+        <strong>© Ces liens comptent aussi comme sources</strong>
+        Si tu renvoies vers des sites pour appuyer le contenu de ta page, c'est bien — cela montre d'où viennent tes informations. C'est une bonne pratique de citer ses sources, que ce soit pour les textes ou pour les images.
+      </div>
+
+      <p>Sauvegarde (<strong>Ctrl+S</strong>), bascule sur le navigateur et recharge (<strong>F5</strong>). Clique sur ton lien pour vérifier qu'il fonctionne.</p>
+
+      <button class="done-btn" onclick="markDone(6)">✓ Étape terminée</button>
+    </div>
+  </div>
+
+  <!-- ══ ÉTAPE 7 ══ -->
+  <div class="step" data-step="7">
+    <div class="step-header" onclick="toggleStep(7)">
+      <div class="step-num">8</div>
+      <div>
+        <div class="step-title">Bilan — Ma page complète</div>
+        <div class="step-subtitle">Code final et récapitulatif des balises</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="step-body">
+      <p>Voici à quoi doit ressembler ton fichier <strong>index.html</strong> complet :</p>
+
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="kw">&lt;!DOCTYPE html&gt;</span>
+<span class="kw">&lt;html</span> <span class="at">lang</span>=<span class="vl">"fr"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;head&gt;</span>
+    <span class="kw">&lt;meta</span> <span class="at">charset</span>=<span class="vl">"UTF-8"</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;title&gt;</span><span class="tx">Mon premier site</span><span class="kw">&lt;/title&gt;</span>
+  <span class="kw">&lt;/head&gt;</span>
+  <span class="kw">&lt;body&gt;</span>
+
+    <span class="kw">&lt;h1&gt;</span><span class="tx">Bienvenue sur mon site !</span><span class="kw">&lt;/h1&gt;</span>
+    <span class="kw">&lt;h2&gt;</span><span class="tx">Mon premier projet web en SNT</span><span class="kw">&lt;/h2&gt;</span>
+
+    <span class="kw">&lt;img</span> <span class="at">src</span>=<span class="vl">"photo.jpg"</span> <span class="at">alt</span>=<span class="vl">"Ma photo"</span> <span class="at">width</span>=<span class="vl">"400"</span><span class="kw">&gt;</span>
+
+    <span class="kw">&lt;p&gt;</span><span class="tx">Je suis élève en Seconde.</span><span class="kw">&lt;/p&gt;</span>
+    <span class="kw">&lt;p&gt;</span><span class="tx">Le HTML est un langage de <span class="kw">&lt;strong&gt;</span>balisage<span class="kw">&lt;/strong&gt;</span>.
+    Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
+
+    <span class="kw">&lt;h2&gt;</span><span class="tx">Ce que j'ai appris en SNT</span><span class="kw">&lt;/h2&gt;</span>
+    <span class="kw">&lt;ul&gt;</span>
+      <span class="kw">&lt;li&gt;</span><span class="tx">Le fonctionnement d'Internet</span><span class="kw">&lt;/li&gt;</span>
+      <span class="kw">&lt;li&gt;</span><span class="tx">Les données et leur représentation</span><span class="kw">&lt;/li&gt;</span>
+      <span class="kw">&lt;li&gt;</span><span class="tx">La création de pages web en HTML</span><span class="kw">&lt;/li&gt;</span>
+    <span class="kw">&lt;/ul&gt;</span>
+
+    <span class="kw">&lt;h2&gt;</span><span class="tx">Pour en savoir plus</span><span class="kw">&lt;/h2&gt;</span>
+    <span class="kw">&lt;p&gt;&lt;a</span> <span class="at">href</span>=<span class="vl">"https://www.exemple.fr"</span><span class="kw">&gt;</span><span class="tx">Nom du site de référence</span><span class="kw">&lt;/a&gt;&lt;/p&gt;</span>
+
+  <span class="kw">&lt;/body&gt;</span>
+<span class="kw">&lt;/html&gt;</span></code></pre>
+
+      <p><strong>Récapitulatif des balises vues aujourd'hui :</strong></p>
+      <ul>
+        <li><span class="tag">&lt;!DOCTYPE html&gt;</span> – déclare la version HTML5</li>
+        <li><span class="tag">&lt;html&gt;</span> <span class="tag">&lt;head&gt;</span> <span class="tag">&lt;body&gt;</span> – squelette de base</li>
+        <li><span class="tag">&lt;title&gt;</span> – titre de l'onglet</li>
+        <li><span class="tag">&lt;meta charset&gt;</span> – encodage des caractères</li>
+        <li><span class="tag">&lt;h1&gt;</span> à <span class="tag">&lt;h6&gt;</span> – titres hiérarchiques</li>
+        <li><span class="tag">&lt;p&gt;</span> – paragraphe</li>
+        <li><span class="tag">&lt;strong&gt;</span> – gras &nbsp;|&nbsp; <span class="tag">&lt;em&gt;</span> – italique</li>
+        <li><span class="tag">&lt;ul&gt;</span> <span class="tag">&lt;ol&gt;</span> <span class="tag">&lt;li&gt;</span> – listes</li>
+        <li><span class="tag">&lt;img src="" alt="" width=""&gt;</span> – image (+ citer la source)</li>
+        <li><span class="tag">&lt;a href=""&gt;</span>…<span class="tag">&lt;/a&gt;</span> – lien hypertexte</li>
+      </ul>
+
+      <div class="box box-tip">
+        <strong>🚀 Pour aller plus loin</strong>
+        Tu peux maintenant explorer CSS pour mettre en forme ta page (couleurs, polices, marges). Demande à ton professeur la fiche CSS !
+      </div>
+
+      <button class="done-btn" onclick="markDone(7)">✓ Étape terminée</button>
+    </div>
+  </div>
+
+  <!-- ══ ÉTAPE 8 ══ -->
+  <div class="step" data-step="8">
+    <div class="step-header" onclick="toggleStep(8)">
+      <div class="step-num">9</div>
+      <div>
+        <div class="step-title">Créer une deuxième page et la lier</div>
+        <div class="step-subtitle">Édito + sitographie — relier les deux pages</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="step-body">
+      <p>Ton site ne doit pas se résumer à une seule page. Tu vas créer une deuxième page qui contiendra deux choses importantes : un <strong>édito</strong> (pourquoi tu as choisi ce sujet) et une <strong>sitographie</strong> (les liens des sites que tu as consultés pour rédiger).</p>
+
+      <p><strong>1 — Créer le fichier page2.html</strong></p>
+      <p>Dans Brackets, crée un nouveau fichier. Enregistre-le dans ton dossier <strong>Mon Site Web</strong> sous le nom <strong>page2.html</strong>. Tu sais déjà écrire le squelette HTML — fais-le depuis le début, sans copier-coller du squelette de la page 1. Change le <span class="tag">&lt;title&gt;</span> pour quelque chose comme "À propos – Mon Site".</p>
+
+      <p><strong>2 — Rédiger l'édito et la sitographie</strong></p>
+      <p>Dans le <span class="tag">&lt;body&gt;</span> de <strong>page2.html</strong>, tu sais déjà faire tout ce dont tu as besoin :</p>
+      <ul>
+        <li>Un <span class="tag">&lt;h1&gt;</span> pour le titre de la page</li>
+        <li>Un <span class="tag">&lt;h2&gt;</span> + paragraphes <span class="tag">&lt;p&gt;</span> pour l'édito : explique en quelques phrases pourquoi tu as choisi ce sujet, ce que tu savais avant, ce que tu as appris</li>
+        <li>Un <span class="tag">&lt;h2&gt;</span> "Sitographie" + une liste <span class="tag">&lt;ul&gt;</span> avec des liens <span class="tag">&lt;a href&gt;</span> vers chaque site consulté</li>
+      </ul>
+
+      <p><strong>3 — Créer le lien entre les deux pages</strong></p>
+      <p>La nouveauté ici : pour aller d'une page à l'autre, le lien ne pointe pas vers une URL en <code style="font-family:'Space Mono',monospace; font-size:.82rem;">https://</code>, mais vers un <strong>fichier local</strong> dans le même dossier. C'est beaucoup plus simple :</p>
+
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="cm">&lt;!-- Dans index.html : lien vers la page 2 --&gt;</span>
+<span class="kw">&lt;p&gt;&lt;a</span> <span class="at">href</span>=<span class="vl">"page2.html"</span><span class="kw">&gt;</span><span class="tx">→ À propos &amp; sitographie</span><span class="kw">&lt;/a&gt;&lt;/p&gt;</span>
+
+<span class="cm">&lt;!-- Dans page2.html : lien retour vers la page 1 --&gt;</span>
+<span class="kw">&lt;p&gt;&lt;a</span> <span class="at">href</span>=<span class="vl">"index.html"</span><span class="kw">&gt;</span><span class="tx">← Retour à la page principale</span><span class="kw">&lt;/a&gt;&lt;/p&gt;</span></code></pre>
+
+      <div class="box box-info">
+        <strong>🔗 Lien local vs lien externe</strong>
+        Quand les deux fichiers sont dans le <strong>même dossier</strong>, il suffit d'écrire le nom du fichier dans <span class="attr">href</span>. Pas besoin de <code style="font-family:'Space Mono',monospace; font-size:.82rem;">https://</code>. Le navigateur cherche le fichier dans le dossier courant.
+      </div>
+
+      <div class="box box-tip">
+        <strong>✅ Vérifie que ça marche</strong>
+        Ouvre <strong>index.html</strong> dans le navigateur. Clique sur ton lien vers la page 2 — elle doit s'ouvrir. Clique sur "Retour" — tu dois revenir sur la page 1. Si un lien ne fonctionne pas, vérifie l'orthographe exacte du nom de fichier (majuscules comprises).
+      </div>
+
+      <button class="done-btn" onclick="markDone(8)">✓ Mon site à deux pages est terminé !</button>
+    </div>
+  </div>
+
+</div><!-- /steps -->
+
+<!-- ══ BONUS ══ -->
+<div id="bonus-section" style="max-width:820px; margin: 2.5rem auto 0;">
+  <div style="text-align:center; margin-bottom:1.5rem;">
+    <div style="display:inline-block; background:#21253a; border:1.5px solid #5b8cff; border-radius:99px; font-family:'Space Mono',monospace; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:.35rem 1rem; color:#5b8cff; margin-bottom:.8rem;">🚀 Pour aller plus loin</div>
+    <p style="color:#8b90a8; font-size:.95rem;">Tu as terminé les étapes de base ? Clique sur un défi pour le découvrir.</p>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:.8rem;">
+
+    <!-- BONUS 1 -->
+    <details style="background:#21253a; border:1.5px solid #2d3250; border-radius:14px; overflow:hidden;">
+      <summary style="padding:1.1rem 1.4rem; cursor:pointer; display:flex; align-items:center; gap:.9rem; list-style:none; user-select:none;">
+        <span style="font-size:1.3rem; flex-shrink:0;">🖼️</span>
+        <span style="flex:1;">
+          <strong style="font-size:.98rem; color:#e8eaf0; display:block;">Image cliquable</strong>
+          <span style="font-size:.8rem; color:#8b90a8;">Rends une image cliquable comme un lien</span>
+        </span>
+        <span style="color:#5b8cff; font-family:'Space Mono',monospace; font-size:.9rem;">▾</span>
+      </summary>
+      <div style="padding:0 1.4rem 1.4rem; border-top:1px solid #2d3250;">
+        <p style="font-size:.92rem; color:#c9d1e0; margin-top:1rem; line-height:1.65;">Enveloppe une balise <span style="font-family:'Space Mono',monospace; color:#ffc04d;">&lt;img&gt;</span> à l'intérieur d'une balise <span style="font-family:'Space Mono',monospace; color:#ffc04d;">&lt;a&gt;</span>. L'image se comporte alors comme un lien : un clic dessus ouvre la page indiquée dans <span style="font-family:'Space Mono',monospace; color:#43e89e;">href</span>.</p>
+        <pre style="background:#0d1117; border:1.5px solid #2d3250; border-radius:8px; padding:.9rem 1rem; font-size:.8rem; overflow-x:auto; margin:.8rem 0; position:relative;"><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="kw">&lt;a</span> <span class="at">href</span>=<span class="vl">"https://www.exemple.fr"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;img</span> <span class="at">src</span>=<span class="vl">"photo.jpg"</span>
+       <span class="at">alt</span>=<span class="vl">"Cliquez pour en savoir plus"</span>
+       <span class="at">width</span>=<span class="vl">"300"</span><span class="kw">&gt;</span>
+<span class="kw">&lt;/a&gt;</span></code></pre>
+        <p style="font-size:.82rem; color:#8b90a8; line-height:1.55;">N'oublie pas de citer la source de l'image juste en-dessous avec un <span style="font-family:'Space Mono',monospace; color:#ffc04d;">&lt;p&gt;Source : …&lt;/p&gt;</span>.</p>
+      </div>
+    </details>
+
+    <!-- BONUS 2 -->
+    <details style="background:#21253a; border:1.5px solid #2d3250; border-radius:14px; overflow:hidden;">
+      <summary style="padding:1.1rem 1.4rem; cursor:pointer; display:flex; align-items:center; gap:.9rem; list-style:none; user-select:none;">
+        <span style="font-size:1.3rem; flex-shrink:0;">🗂️</span>
+        <span style="flex:1;">
+          <strong style="font-size:.98rem; color:#e8eaf0; display:block;">Images côte à côte</strong>
+          <span style="font-size:.8rem; color:#8b90a8;">Affiche plusieurs images sur la même ligne</span>
+        </span>
+        <span style="color:#43e89e; font-family:'Space Mono',monospace; font-size:.9rem;">▾</span>
+      </summary>
+      <div style="padding:0 1.4rem 1.4rem; border-top:1px solid #2d3250;">
+        <p style="font-size:.92rem; color:#c9d1e0; margin-top:1rem; line-height:1.65;">Place plusieurs <span style="font-family:'Space Mono',monospace; color:#ffc04d;">&lt;img&gt;</span> à la suite en définissant leur largeur en pourcentage. Elles se positionnent automatiquement côte à côte.</p>
+        <pre style="background:#0d1117; border:1.5px solid #2d3250; border-radius:8px; padding:.9rem 1rem; font-size:.8rem; overflow-x:auto; margin:.8rem 0; position:relative;"><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="kw">&lt;img</span> <span class="at">src</span>=<span class="vl">"photo1.jpg"</span> <span class="at">alt</span>=<span class="vl">"Image 1"</span> <span class="at">width</span>=<span class="vl">"45%"</span><span class="kw">&gt;</span>
+<span class="kw">&lt;img</span> <span class="at">src</span>=<span class="vl">"photo2.jpg"</span> <span class="at">alt</span>=<span class="vl">"Image 2"</span> <span class="at">width</span>=<span class="vl">"45%"</span><span class="kw">&gt;</span></code></pre>
+        <p style="font-size:.82rem; color:#8b90a8; line-height:1.55;">2 × 45% = 90% → les deux images tiennent côte à côte avec un peu de marge. Essaie avec 3 images à <code style="font-family:'Space Mono',monospace; font-size:.78rem;">width="30%"</code> chacune !</p>
+      </div>
+    </details>
+
+    <!-- BONUS 3 -->
+    <details style="background:#21253a; border:1.5px solid #2d3250; border-radius:14px; overflow:hidden;">
+      <summary style="padding:1.1rem 1.4rem; cursor:pointer; display:flex; align-items:center; gap:.9rem; list-style:none; user-select:none;">
+        <span style="font-size:1.3rem; flex-shrink:0;">▶️</span>
+        <span style="flex:1;">
+          <strong style="font-size:.98rem; color:#e8eaf0; display:block;">Intégrer une vidéo YouTube</strong>
+          <span style="font-size:.8rem; color:#8b90a8;">Affiche une vidéo directement dans ta page</span>
+        </span>
+        <span style="color:#ff6b6b; font-family:'Space Mono',monospace; font-size:.9rem;">▾</span>
+      </summary>
+      <div style="padding:0 1.4rem 1.4rem; border-top:1px solid #2d3250;">
+        <p style="font-size:.92rem; color:#c9d1e0; margin-top:1rem; line-height:1.65;">YouTube génère le code complet pour toi — tu n'as rien à écrire à la main.</p>
+        <ol style="font-size:.85rem; color:#8b90a8; line-height:1.95; margin-left:1.2rem; margin:.8rem 0;">
+          <li>Va sur la vidéo YouTube de ton choix.</li>
+          <li>Sous la vidéo, clique sur <strong style="color:#e8eaf0;">Partager</strong>.</li>
+          <li>Dans la fenêtre, clique sur <strong style="color:#e8eaf0;">Intégrer</strong>.</li>
+          <li>YouTube affiche le code. Clique sur <strong style="color:#e8eaf0;">Copier</strong>.</li>
+          <li>Colle ce code dans ton <strong style="color:#e8eaf0;">index.html</strong> à l'endroit voulu.</li>
+        </ol>
+        <div style="background:#0d1117; border:1.5px solid #2d3250; border-radius:8px; padding:.9rem 1rem; font-size:.78rem; color:#636d8a; font-family:'Space Mono',monospace; line-height:1.7; margin-bottom:.8rem;">
+          <span style="color:#5b8cff;">Le code collé ressemblera à ça :</span><br>
+          &lt;iframe width="560" height="315"<br>
+          &nbsp;&nbsp;src="https://www.youtube.com/embed/..."<br>
+          &nbsp;&nbsp;title="..." allowfullscreen&gt;<br>
+          &lt;/iframe&gt;
+        </div>
+        <p style="font-size:.82rem; color:#8b90a8; line-height:1.55;">Modifie <code style="font-family:'Space Mono',monospace; font-size:.78rem;">width</code> et <code style="font-family:'Space Mono',monospace; font-size:.78rem;">height</code> pour changer la taille. Sauvegarde (<strong style="color:#e8eaf0;">Ctrl+S</strong>) puis recharge (<strong style="color:#e8eaf0;">F5</strong>).</p>
+      </div>
+    </details>
+
+    <!-- BONUS 4 -->
+    <details style="background:#21253a; border:1.5px solid #2d3250; border-radius:14px; overflow:hidden;">
+      <summary style="padding:1.1rem 1.4rem; cursor:pointer; display:flex; align-items:center; gap:.9rem; list-style:none; user-select:none;">
+        <span style="font-size:1.3rem; flex-shrink:0;">↔️</span>
+        <span style="flex:1;">
+          <strong style="font-size:.98rem; color:#e8eaf0; display:block;">Centrer, aligner ou décaler du texte</strong>
+          <span style="font-size:.8rem; color:#8b90a8;">Repositionne n'importe quel élément sans CSS séparé</span>
+        </span>
+        <span style="color:#ffc04d; font-family:'Space Mono',monospace; font-size:.9rem;">▾</span>
+      </summary>
+      <div style="padding:0 1.4rem 1.4rem; border-top:1px solid #2d3250;">
+        <p style="font-size:.92rem; color:#c9d1e0; margin-top:1rem; line-height:1.65;">Sans fichier CSS séparé, tu peux modifier l'alignement d'un texte en ajoutant un attribut <span style="font-family:'Space Mono',monospace; color:#43e89e;">style</span> directement dans la balise HTML. C'est du <strong>style inline</strong>.</p>
+        <pre style="background:#0d1117; border:1.5px solid #2d3250; border-radius:8px; padding:.9rem 1rem; font-size:.8rem; overflow-x:auto; margin:.8rem 0; position:relative;"><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="cm">&lt;!-- Texte centré --&gt;</span>
+<span class="kw">&lt;p</span> <span class="at">style</span>=<span class="vl">"text-align: center;"</span><span class="kw">&gt;</span><span class="tx">Ce texte est centré.</span><span class="kw">&lt;/p&gt;</span>
+
+<span class="cm">&lt;!-- Texte aligné à droite --&gt;</span>
+<span class="kw">&lt;p</span> <span class="at">style</span>=<span class="vl">"text-align: right;"</span><span class="kw">&gt;</span><span class="tx">Ce texte est à droite.</span><span class="kw">&lt;/p&gt;</span>
+
+<span class="cm">&lt;!-- Texte décalé à gauche (retrait) --&gt;</span>
+<span class="kw">&lt;p</span> <span class="at">style</span>=<span class="vl">"margin-left: 60px;"</span><span class="kw">&gt;</span><span class="tx">Ce texte est décalé.</span><span class="kw">&lt;/p&gt;</span>
+
+<span class="cm">&lt;!-- Marche aussi sur les titres --&gt;</span>
+<span class="kw">&lt;h1</span> <span class="at">style</span>=<span class="vl">"text-align: center;"</span><span class="kw">&gt;</span><span class="tx">Titre centré</span><span class="kw">&lt;/h1&gt;</span></code></pre>
+        <p style="font-size:.82rem; color:#8b90a8; line-height:1.6;">Valeurs possibles pour <code style="font-family:'Space Mono',monospace; font-size:.78rem;">text-align</code> : <code style="font-family:'Space Mono',monospace; font-size:.78rem;">left</code> (défaut) · <code style="font-family:'Space Mono',monospace; font-size:.78rem;">center</code> · <code style="font-family:'Space Mono',monospace; font-size:.78rem;">right</code> · <code style="font-family:'Space Mono',monospace; font-size:.78rem;">justify</code> (comme dans un journal).</p>
+      </div>
+    </details>
+
+  </div>
+</div>
+
+
+<!-- ══ CONGRATS ══ -->
+<div id="congrats">
+  <span class="emoji">🎉</span>
+  <h2>Félicitations !</h2>
+  <p>Tu as créé ta première page web de A à Z. Tu connais maintenant les balises fondamentales du HTML.<br>
+  Ton fichier <strong>index.html</strong> est enregistré dans ton dossier <strong>Mon Site Web</strong> — tu peux l'ouvrir dans n'importe quel navigateur !</p>
+</div>
+
+<footer>SNT · Chapitre : Création de page Web · Mis en page par une IA générative</footer>
+
+<script>
+  const TOTAL = 9;
+
+  function toggleStep(idx) {
+    const steps = document.querySelectorAll('.step');
+    const step = steps[idx];
+    if (step.classList.contains('active')) {
+      step.classList.remove('active');
+    } else {
+      steps.forEach(s => { if (!s.classList.contains('done')) s.classList.remove('active'); });
+      step.classList.add('active');
+    }
+  }
+
+  function markDone(idx) {
+    const steps = document.querySelectorAll('.step');
+    steps[idx].classList.add('done');
+    steps[idx].classList.remove('active');
+
+    // Auto-open next step
+    if (idx + 1 < TOTAL) {
+      steps[idx + 1].classList.add('active');
+      steps[idx + 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    updateProgress();
+
+    const allDone = [...steps].every(s => s.classList.contains('done'));
+    if (allDone) {
+      document.getElementById('congrats').style.display = 'block';
+      document.getElementById('congrats').scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  function updateProgress() {
+    const done = document.querySelectorAll('.step.done').length;
+    const pct = Math.round((done / TOTAL) * 100);
+    document.getElementById('prog-bar').style.width = pct + '%';
+    document.getElementById('prog-text').textContent = done + ' / ' + TOTAL;
+  }
+
+  function copyCode(btn) {
+    const pre = btn.parentElement;
+    const text = pre.innerText.replace('Copier', '').trim();
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓ Copié !';
+      setTimeout(() => btn.textContent = 'Copier', 2000);
+    });
+  }
+</script>
+</body>
+</html>
