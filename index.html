@@ -397,7 +397,7 @@
 <div class="progress-wrap">
   <div class="progress-label">
     <span>Progression</span>
-    <span id="prog-text">0 / 9</span>
+    <span id="prog-text">0 / 8</span>
   </div>
   <div class="progress-bar-outer">
     <div class="progress-bar-inner" id="prog-bar"></div>
@@ -411,56 +411,58 @@
     <div class="step-header" onclick="toggleStep(0)">
       <div class="step-num">1</div>
       <div>
-        <div class="step-title">Préparer ton espace de travail</div>
-        <div class="step-subtitle">Créer le dossier, ouvrir Brackets</div>
+        <div class="step-title">Comment fonctionne une page web en HTML ?</div>
+        <div class="step-subtitle">Les balises : principe et règles à connaître</div>
       </div>
       <span class="chevron">▾</span>
     </div>
     <div class="step-body">
-      <p>Avant d'écrire la moindre ligne de code, il faut organiser tes fichiers et préparer ton environnement de travail.</p>
 
-      <p><strong>1 — Créer le dossier de travail</strong></p>
-      <ol>
-        <li>Ouvre l'<strong>Explorateur de fichiers</strong> et va dans ton espace personnel (ta session).</li>
-        <li>Crée un nouveau dossier que tu appelles exactement : <strong>Mon Site Web</strong></li>
-      </ol>
-
-      <p><strong>2 — Ouvrir Brackets</strong></p>
-      <ol>
-        <li>Brackets se trouve dans le dossier <strong>Programmation</strong> sur le poste. Lance-le.</li>
-        <li>Dans Brackets, fais <em>Fichier → Nouveau</em> pour créer un fichier vide.</li>
-        <li>Enregistre-le immédiatement : <em>Fichier → Enregistrer sous…</em>, navigue jusqu'à ton dossier <strong>Mon Site Web</strong> et nomme le fichier <strong>index.html</strong>.</li>
-      </ol>
+      <p>Une page web est un simple <strong>fichier texte</strong> que le navigateur (Chrome, Firefox…) lit et transforme en une page mise en forme. Ce fichier contient du <strong>HTML</strong> : un langage à base de <em>balises</em>.</p>
 
       <div class="box box-info">
-        <strong>📁 Pourquoi « index.html » ?</strong>
-        C'est le nom que les navigateurs cherchent en premier dans un dossier. C'est la convention universelle pour la page d'accueil d'un site.
+        <strong>🏷️ C'est quoi une balise ?</strong>
+        Une balise est une instruction écrite entre chevrons <span class="tag">&lt; &gt;</span>. Elle dit au navigateur comment afficher le contenu qui la suit. Par exemple, <span class="tag">&lt;h1&gt;</span> signifie « ceci est un grand titre ». Le navigateur affiche alors le texte en grand et en gras, sans que tu aies à le préciser toi-même.
       </div>
 
-      <p><strong>3 — Ouvrir la page dans le navigateur</strong></p>
-      <ol>
-        <li>Dans l'Explorateur de fichiers, navigue jusqu'à <strong>Mon Site Web</strong>.</li>
-        <li>Double-clique sur <strong>index.html</strong> pour l'ouvrir dans le navigateur.</li>
-      </ol>
+      <p>La plupart des balises fonctionnent en <strong>paire</strong> : une balise ouvrante, puis une balise fermante identique mais avec un <code style="font-family:'Space Mono',monospace; font-size:.88rem;">/</code> devant.</p>
+
+      <div style="background:var(--code-bg); border:1.5px solid var(--code-border); border-radius:10px; padding:1rem 1.3rem; margin:1rem 0; font-family:'Space Mono',monospace; font-size:.88rem; line-height:2;">
+        <span style="color:#ffc04d;">&lt;h1&gt;</span><span style="color:#e8eaf0;">Mon titre principal</span><span style="color:#ffc04d;">&lt;/h1&gt;</span>
+        <span style="color:#8b90a8; font-size:.78rem; display:block; margin-top:.2rem;">↑ ouvrante &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↑ fermante (avec le /)</span>
+      </div>
+
+      <p>Tout ce qui se trouve <em>entre</em> les deux balises est le <strong>contenu</strong>. Le navigateur applique le rôle de la balise à ce contenu.</p>
 
       <div class="box box-warn">
-        <strong>🔄 Le cycle de travail à retenir ABSOLUMENT</strong>
-        Notre version de Brackets n'a pas d'aperçu automatique. À chaque modification, tu dois :<br><br>
-        <strong>1.</strong> Écrire ou modifier ton code dans Brackets<br>
-        <strong>2.</strong> Sauvegarder avec <kbd style="background:#0d1117;border:1px solid #444;padding:.1rem .4rem;border-radius:4px;font-family:monospace;">Ctrl + S</kbd><br>
-        <strong>3.</strong> Aller dans le navigateur et recharger avec <kbd style="background:#0d1117;border:1px solid #444;padding:.1rem .4rem;border-radius:4px;font-family:monospace;">F5</kbd><br><br>
-        Si tu ne vois pas tes modifications → tu as oublié Ctrl+S ou F5 !
+        <strong>⚠️ Les 4 règles à ne jamais oublier</strong>
+        <ol style="margin:.6rem 0 0 1.2rem; line-height:2;">
+          <li><strong>Toujours fermer ce qu'on ouvre.</strong> Si tu ouvres <span class="tag">&lt;p&gt;</span>, tu dois écrire <span class="tag">&lt;/p&gt;</span> à la fin. Une balise ouverte et non fermée peut casser toute la page.</li>
+          <li><strong>Respecter l'ordre d'imbrication.</strong> Si une balise B est ouverte à l'intérieur de A, elle doit être fermée avant la fermeture de A. <span style="color:var(--accent3);">✓ &lt;A&gt;&lt;B&gt;texte&lt;/B&gt;&lt;/A&gt;</span> — <span style="color:var(--accent2);">✗ &lt;A&gt;&lt;B&gt;texte&lt;/A&gt;&lt;/B&gt;</span></li>
+          <li><strong>Les minuscules.</strong> En HTML moderne, les balises s'écrivent en minuscules : <span class="tag">&lt;body&gt;</span> et non <span style="color:var(--accent2); font-family:'Space Mono',monospace; font-size:.82rem;">&lt;BODY&gt;</span>.</li>
+          <li><strong>Quelques balises n'ont pas de fermante</strong> (elles n'encadrent pas de contenu) : <span class="tag">&lt;img&gt;</span>, <span class="tag">&lt;br&gt;</span>, <span class="tag">&lt;meta&gt;</span>…</li>
+        </ol>
       </div>
 
       <div class="box box-tip">
-        <strong>🖥️ Astuce : double fenêtre côte à côte</strong>
-        Pour travailler efficacement, mets Brackets à gauche et le navigateur à droite :<br><br>
-        • Clique sur la barre de titre de Brackets, maintiens enfoncé <kbd style="background:#0d1117;border:1px solid #444;padding:.1rem .4rem;border-radius:4px;font-family:monospace;">⊞ Win</kbd> + <kbd style="background:#0d1117;border:1px solid #444;padding:.1rem .4rem;border-radius:4px;font-family:monospace;">←</kbd> → il se cale à gauche<br>
-        • Clique sur la barre de titre du navigateur, puis <kbd style="background:#0d1117;border:1px solid #444;padding:.1rem .4rem;border-radius:4px;font-family:monospace;">⊞ Win</kbd> + <kbd style="background:#0d1117;border:1px solid #444;padding:.1rem .4rem;border-radius:4px;font-family:monospace;">→</kbd> → il se cale à droite<br><br>
-        Tu pourras coder et voir le résultat sans changer de fenêtre.
+        <strong>🧠 L'analogie des poupées russes</strong>
+        Une page HTML, c'est comme des boîtes imbriquées les unes dans les autres. La boîte <span class="tag">&lt;html&gt;</span> contient tout. À l'intérieur, <span class="tag">&lt;head&gt;</span> (les infos invisibles) et <span class="tag">&lt;body&gt;</span> (tout ce que le visiteur voit). Dans le body, tes titres, paragraphes, images… chacun dans sa propre balise. L'ordre compte, l'imbrication compte.
       </div>
 
-      <button class="done-btn" onclick="markDone(0)">✓ Étape terminée</button>
+      <p>Voici les grandes balises de structure que tu trouveras dans toute page HTML :</p>
+      <ul>
+        <li><span class="tag">&lt;html&gt;</span> — la boîte extérieure qui contient tout</li>
+        <li><span class="tag">&lt;head&gt;</span> — les informations <em>sur</em> la page : titre de l'onglet, encodage… (invisible pour le visiteur)</li>
+        <li><span class="tag">&lt;body&gt;</span> — tout ce que le visiteur voit dans la fenêtre du navigateur</li>
+        <li><span class="tag">&lt;title&gt;</span> — le texte qui apparaît dans l'onglet du navigateur</li>
+      </ul>
+
+      <div class="box box-info">
+        <strong>💡 Le navigateur est tolérant… mais pas infini</strong>
+        Les navigateurs modernes essaient de corriger les erreurs (balise non fermée, mauvaise imbrication) et affichent quelque chose malgré tout. Mais le résultat peut être totalement différent de ce que tu voulais. Mieux vaut écrire un code propre dès le départ.
+      </div>
+
+      <button class="done-btn" onclick="markDone(0)">✓ Compris, je passe à la pratique</button>
     </div>
   </div>
 
@@ -468,55 +470,6 @@
   <div class="step" data-step="1">
     <div class="step-header" onclick="toggleStep(1)">
       <div class="step-num">2</div>
-      <div>
-        <div class="step-title">La structure de base d'une page HTML</div>
-        <div class="step-subtitle">Les balises obligatoires</div>
-      </div>
-      <span class="chevron">▾</span>
-    </div>
-    <div class="step-body">
-      <p>Toute page HTML commence par un squelette. Copie ce code dans ton fichier <strong>index.html</strong>, puis sauvegarde (<em>Ctrl+S</em>).</p>
-
-      <pre><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="cm">&lt;!-- Déclaration : c'est un fichier HTML5 --&gt;</span>
-<span class="kw">&lt;!DOCTYPE html&gt;</span>
-<span class="kw">&lt;html</span> <span class="at">lang</span>=<span class="vl">"fr"</span><span class="kw">&gt;</span>
-
-  <span class="kw">&lt;head&gt;</span>
-    <span class="cm">&lt;!-- Encodage des caractères (accents, etc.) --&gt;</span>
-    <span class="kw">&lt;meta</span> <span class="at">charset</span>=<span class="vl">"UTF-8"</span><span class="kw">&gt;</span>
-    <span class="cm">&lt;!-- Titre affiché dans l'onglet du navigateur --&gt;</span>
-    <span class="kw">&lt;title&gt;</span><span class="tx">Mon premier site</span><span class="kw">&lt;/title&gt;</span>
-  <span class="kw">&lt;/head&gt;</span>
-
-  <span class="kw">&lt;body&gt;</span>
-    <span class="cm">&lt;!-- Ici tu mettras tout ce qui est visible --&gt;</span>
-  <span class="kw">&lt;/body&gt;</span>
-
-<span class="kw">&lt;/html&gt;</span></code></pre>
-
-      <p><strong>Ce que font ces balises :</strong></p>
-      <ul>
-        <li><span class="tag">&lt;html&gt;</span> → enveloppe toute la page</li>
-        <li><span class="tag">&lt;head&gt;</span> → informations <em>sur</em> la page (non affichées)</li>
-        <li><span class="tag">&lt;title&gt;</span> → texte visible dans l'onglet du navigateur</li>
-        <li><span class="tag">&lt;body&gt;</span> → tout ce que l'utilisateur voit</li>
-      </ul>
-
-      <div class="box box-warn">
-        <strong>⚠️ Règle d'or</strong>
-        Chaque balise ouvrante <span class="tag">&lt;balise&gt;</span> doit être fermée par <span class="tag">&lt;/balise&gt;</span>. Sauf quelques exceptions comme <span class="tag">&lt;meta&gt;</span> et <span class="tag">&lt;img&gt;</span>.
-      </div>
-
-      <p>Sauvegarde (<em>Ctrl+S</em>), puis va dans le navigateur et appuie sur <em>F5</em> pour recharger. Tu devrais voir une page blanche — c'est normal, le <em>body</em> est encore vide !</p>
-
-      <button class="done-btn" onclick="markDone(1)">✓ Étape terminée</button>
-    </div>
-  </div>
-
-  <!-- ══ ÉTAPE 2 ══ -->
-  <div class="step" data-step="2">
-    <div class="step-header" onclick="toggleStep(2)">
-      <div class="step-num">3</div>
       <div>
         <div class="step-title">Ajouter un titre et un sous-titre</div>
         <div class="step-subtitle">Balises &lt;h1&gt; et &lt;h2&gt;</div>
@@ -536,22 +489,20 @@
         Remplace le texte par le <strong>titre de ton sujet</strong>. C'est ta page : elle doit parler de ton thème choisi dès le début.
       </div>
 
-      <p>Sauvegarde (<strong>Ctrl+S</strong>), bascule sur le navigateur et recharge (<strong>F5</strong>). Voilà ce que tu dois voir :</p>
-
       <div class="preview">
         <div class="preview-label">Aperçu navigateur</div>
         <h1>Bienvenue sur mon site !</h1>
         <h2>Mon premier projet web en SNT</h2>
       </div>
 
-      <button class="done-btn" onclick="markDone(2)">✓ Étape terminée</button>
+      <button class="done-btn" onclick="markDone(1)">✓ Étape terminée</button>
     </div>
   </div>
 
-  <!-- ══ ÉTAPE 3 ══ -->
-  <div class="step" data-step="3">
-    <div class="step-header" onclick="toggleStep(3)">
-      <div class="step-num">4</div>
+  <!-- ══ ÉTAPE 2 ══ -->
+  <div class="step" data-step="2">
+    <div class="step-header" onclick="toggleStep(2)">
+      <div class="step-num">3</div>
       <div>
         <div class="step-title">Ajouter des paragraphes</div>
         <div class="step-subtitle">Balise &lt;p&gt; et mise en forme basique</div>
@@ -591,14 +542,14 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
         <p>Mon sujet préféré est <em>à compléter</em>.</p>
       </div>
 
-      <button class="done-btn" onclick="markDone(3)">✓ Étape terminée</button>
+      <button class="done-btn" onclick="markDone(2)">✓ Étape terminée</button>
     </div>
   </div>
 
-  <!-- ══ ÉTAPE 4 ══ -->
-  <div class="step" data-step="4">
-    <div class="step-header" onclick="toggleStep(4)">
-      <div class="step-num">5</div>
+  <!-- ══ ÉTAPE 3 ══ -->
+  <div class="step" data-step="3">
+    <div class="step-header" onclick="toggleStep(3)">
+      <div class="step-num">4</div>
       <div>
         <div class="step-title">Ajouter une liste</div>
         <div class="step-subtitle">Balises &lt;ul&gt;, &lt;ol&gt; et &lt;li&gt;</div>
@@ -627,14 +578,14 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
         Essaie de remplacer <span class="tag">&lt;ul&gt;</span> par <span class="tag">&lt;ol&gt;</span> pour voir la différence. N'oublie pas de changer aussi la balise fermante !
       </div>
 
-      <button class="done-btn" onclick="markDone(4)">✓ Étape terminée</button>
+      <button class="done-btn" onclick="markDone(3)">✓ Étape terminée</button>
     </div>
   </div>
 
-  <!-- ══ ÉTAPE 5 ══ -->
-  <div class="step" data-step="5">
-    <div class="step-header" onclick="toggleStep(5)">
-      <div class="step-num">6</div>
+  <!-- ══ ÉTAPE 4 ══ -->
+  <div class="step" data-step="4">
+    <div class="step-header" onclick="toggleStep(4)">
+      <div class="step-num">5</div>
       <div>
         <div class="step-title">Insérer une image</div>
         <div class="step-subtitle">Balise &lt;img&gt;, attributs src et alt</div>
@@ -707,14 +658,14 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
 
       <p>Sauvegarde (<strong>Ctrl+S</strong>), bascule sur le navigateur et recharge (<strong>F5</strong>).</p>
 
-      <button class="done-btn" onclick="markDone(5)">✓ Étape terminée</button>
+      <button class="done-btn" onclick="markDone(4)">✓ Étape terminée</button>
     </div>
   </div>
 
-  <!-- ══ ÉTAPE 6 ══ -->
-  <div class="step" data-step="6">
-    <div class="step-header" onclick="toggleStep(6)">
-      <div class="step-num">7</div>
+  <!-- ══ ÉTAPE 5 ══ -->
+  <div class="step" data-step="5">
+    <div class="step-header" onclick="toggleStep(5)">
+      <div class="step-num">6</div>
       <div>
         <div class="step-title">Insérer un lien vers une page web</div>
         <div class="step-subtitle">Balise &lt;a&gt; et attribut href</div>
@@ -763,14 +714,14 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
 
       <p>Sauvegarde (<strong>Ctrl+S</strong>), bascule sur le navigateur et recharge (<strong>F5</strong>). Clique sur ton lien pour vérifier qu'il fonctionne.</p>
 
-      <button class="done-btn" onclick="markDone(6)">✓ Étape terminée</button>
+      <button class="done-btn" onclick="markDone(5)">✓ Étape terminée</button>
     </div>
   </div>
 
-  <!-- ══ ÉTAPE 7 ══ -->
-  <div class="step" data-step="7">
-    <div class="step-header" onclick="toggleStep(7)">
-      <div class="step-num">8</div>
+  <!-- ══ ÉTAPE 6 ══ -->
+  <div class="step" data-step="6">
+    <div class="step-header" onclick="toggleStep(6)">
+      <div class="step-num">7</div>
       <div>
         <div class="step-title">Bilan — Ma page complète</div>
         <div class="step-subtitle">Code final et récapitulatif des balises</div>
@@ -826,17 +777,17 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
 
       <div class="box box-tip">
         <strong>🚀 Pour aller plus loin</strong>
-        Tu peux maintenant explorer CSS pour mettre en forme ta page (couleurs, polices, marges). Demande à ton professeur la fiche CSS !
+        Tu peux maintenant explorer CSS pour mettre en forme ta page (couleurs, polices, marges). Demande à ton professeur la fiche CSS !</strong> Et une fois le CSS maîtrisé, la <strong>Session 3</strong> t'attend pour rendre ta page interactive avec JavaScript : <a href="snt_javascript.html" style="color:var(--accent3);">Session 3 → JavaScript</a>
       </div>
 
-      <button class="done-btn" onclick="markDone(7)">✓ Étape terminée</button>
+      <button class="done-btn" onclick="markDone(6)">✓ Étape terminée</button>
     </div>
   </div>
 
-  <!-- ══ ÉTAPE 8 ══ -->
-  <div class="step" data-step="8">
-    <div class="step-header" onclick="toggleStep(8)">
-      <div class="step-num">9</div>
+  <!-- ══ ÉTAPE 7 ══ -->
+  <div class="step" data-step="7">
+    <div class="step-header" onclick="toggleStep(7)">
+      <div class="step-num">8</div>
       <div>
         <div class="step-title">Créer une deuxième page et la lier</div>
         <div class="step-subtitle">Édito + sitographie — relier les deux pages</div>
@@ -876,7 +827,7 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
         Ouvre <strong>index.html</strong> dans le navigateur. Clique sur ton lien vers la page 2 — elle doit s'ouvrir. Clique sur "Retour" — tu dois revenir sur la page 1. Si un lien ne fonctionne pas, vérifie l'orthographe exacte du nom de fichier (majuscules comprises).
       </div>
 
-      <button class="done-btn" onclick="markDone(8)">✓ Mon site à deux pages est terminé !</button>
+      <button class="done-btn" onclick="markDone(7)">✓ Mon site à deux pages est terminé !</button>
     </div>
   </div>
 
@@ -1107,7 +1058,7 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
 <footer>SNT · Chapitre : Création de page Web · Mis en page par une IA générative</footer>
 
 <script>
-  const TOTAL = 9;
+  const TOTAL = 8;
 
   function toggleStep(idx) {
     const steps = document.querySelectorAll('.step');
