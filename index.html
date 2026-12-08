@@ -327,13 +327,13 @@
 <header>
   <div class="badge">SNT · Seconde · Activité guidée</div>
   <h1>Créer ma première <span>page Web</span></h1>
-  <p class="intro">Tu vas construire une vraie page HTML de A à Z, avec l'éditeur <strong>Brackets</strong>. Suis les étapes dans l'ordre et coche chacune quand tu as terminé.</p>
+  <p class="intro">Tu vas construire une vraie page HTML de A à Z sur <strong>Capytale</strong>. Suis les étapes dans l'ordre et coche chacune quand tu as terminé.</p>
 
   <div style="margin-top:1.6rem; background:#21253a; border:1.5px solid #ffc04d; border-radius:14px; padding:1.4rem 1.6rem; text-align:left; max-width:660px; margin-left:auto; margin-right:auto;">
     <div style="font-family:'Space Mono',monospace; font-size:.75rem; font-weight:700; color:#ffc04d; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.8rem;">📋 Avant de commencer — Deux choses à préparer</div>
 
     <p style="font-size:.95rem; line-height:1.7; color:#e8eaf0; margin-bottom:1rem;">
-      Avant de toucher à Brackets, tu dois préparer deux choses. Le professeur vérifiera avant que tu démarres.
+      Avant de commencer à coder, prépare ces deux choses. Le professeur vérifiera avant que tu démarres.
     </p>
 
     <!-- Sur papier -->
@@ -440,7 +440,13 @@
           <li><strong>Toujours fermer ce qu'on ouvre.</strong> Si tu ouvres <span class="tag">&lt;p&gt;</span>, tu dois écrire <span class="tag">&lt;/p&gt;</span> à la fin. Une balise ouverte et non fermée peut casser toute la page.</li>
           <li><strong>Respecter l'ordre d'imbrication.</strong> Si une balise B est ouverte à l'intérieur de A, elle doit être fermée avant la fermeture de A. <span style="color:var(--accent3);">✓ &lt;A&gt;&lt;B&gt;texte&lt;/B&gt;&lt;/A&gt;</span> — <span style="color:var(--accent2);">✗ &lt;A&gt;&lt;B&gt;texte&lt;/A&gt;&lt;/B&gt;</span></li>
           <li><strong>Les minuscules.</strong> En HTML moderne, les balises s'écrivent en minuscules : <span class="tag">&lt;body&gt;</span> et non <span style="color:var(--accent2); font-family:'Space Mono',monospace; font-size:.82rem;">&lt;BODY&gt;</span>.</li>
-          <li><strong>Quelques balises n'ont pas de fermante</strong> (elles n'encadrent pas de contenu) : <span class="tag">&lt;img&gt;</span>, <span class="tag">&lt;br&gt;</span>, <span class="tag">&lt;meta&gt;</span>…</li>
+          <li><strong>Quelques balises n'ont pas de fermante</strong> : ce sont des balises qui n'encadrent pas de texte — elles font quelque chose par elles-mêmes.
+            <ul style="margin:.4rem 0 0 1.2rem; line-height:2;">
+              <li><span class="tag">&lt;br&gt;</span> — saute une ligne (comme appuyer sur Entrée dans le texte)</li>
+              <li><span class="tag">&lt;img&gt;</span> — affiche une image (l'image est dans un fichier séparé, pas entre des balises)</li>
+              <li><span class="tag">&lt;meta&gt;</span> — donne une information sur la page au navigateur (encodage, description…), rien à afficher</li>
+            </ul>
+          </li>
         </ol>
       </div>
 
@@ -519,27 +525,32 @@
 
       <p>Ajoute ces lignes <strong>après</strong> ton <span class="tag">&lt;h2&gt;</span> :</p>
 
-      <pre><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="kw">&lt;p&gt;</span><span class="tx">Je suis élève en Seconde. Cette page a été créée
-lors de mon cours de SNT (Sciences Numériques et Technologie).</span><span class="kw">&lt;/p&gt;</span>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="cm">&lt;!-- ✏️ Remplace ce texte par une vraie présentation de TON sujet --&gt;</span>
+<span class="kw">&lt;p&gt;</span><span class="tx">Je suis élève en Seconde. Cette page parle de <span class="kw">&lt;strong&gt;</span>mon sujet à remplacer<span class="kw">&lt;/strong&gt;</span>.</span><span class="kw">&lt;/p&gt;</span>
 
-<span class="kw">&lt;p&gt;</span><span class="tx">Le HTML est un langage de <span class="kw">&lt;strong&gt;</span>balisage<span class="kw">&lt;/strong&gt;</span>.
-Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
+<span class="cm">&lt;!-- ✏️ Remplace aussi ce paragraphe --&gt;</span>
+<span class="kw">&lt;p&gt;</span><span class="tx">J'ai choisi ce sujet parce que <span class="kw">&lt;em&gt;</span>à expliquer en tes propres mots<span class="kw">&lt;/em&gt;</span>.</span><span class="kw">&lt;/p&gt;</span>
 
-<span class="kw">&lt;p&gt;</span><span class="tx">Mon sujet préféré est <span class="kw">&lt;em&gt;</span>à compléter<span class="kw">&lt;/em&gt;</span>.</span><span class="kw">&lt;/p&gt;</span></code></pre>
+<span class="cm">&lt;!-- ✏️ Tu peux aussi souligner un mot important --&gt;</span>
+<span class="kw">&lt;p&gt;</span><span class="tx">Le mot clé de mon sujet est <span class="kw">&lt;u&gt;</span>à compléter<span class="kw">&lt;/u&gt;</span>.</span><span class="kw">&lt;/p&gt;</span></code></pre>
 
       <p><strong>Nouvelles balises :</strong></p>
       <ul>
         <li><span class="tag">&lt;strong&gt;</span> → met le texte en <strong>gras</strong> (important)</li>
         <li><span class="tag">&lt;em&gt;</span> → met le texte en <em>italique</em> (emphase)</li>
+        <li><span class="tag">&lt;u&gt;</span> → <u>souligne</u> le texte</li>
       </ul>
+
+      <div class="box box-warn">
+        <strong>⚠️ Les commentaires HTML</strong>
+        Les lignes qui commencent par <code style="font-family:'Space Mono',monospace; font-size:.82rem;">&lt;!--</code> et finissent par <code style="font-family:'Space Mono',monospace; font-size:.82rem;">--&gt;</code> sont des <strong>commentaires</strong> : le navigateur ne les affiche pas. Ils servent à se laisser des notes dans le code. Supprime-les quand tu n'en as plus besoin.
+      </div>
 
       <div class="preview">
         <div class="preview-label">Aperçu navigateur</div>
-        <h1>Bienvenue sur mon site !</h1>
-        <h2>Mon premier projet web en SNT</h2>
-        <p>Je suis élève en Seconde. Cette page a été créée lors de mon cours de SNT.</p>
-        <p>Le HTML est un langage de <strong>balisage</strong>. Il structure le contenu d'une page web.</p>
-        <p>Mon sujet préféré est <em>à compléter</em>.</p>
+        <p>Je suis élève en Seconde. Cette page parle de <strong>mon sujet à remplacer</strong>.</p>
+        <p>J'ai choisi ce sujet parce que <em>à expliquer en tes propres mots</em>.</p>
+        <p>Le mot clé de mon sujet est <u>à compléter</u>.</p>
       </div>
 
       <button class="done-btn" onclick="markDone(2)">✓ Étape terminée</button>
@@ -593,19 +604,37 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
       <span class="chevron">▾</span>
     </div>
     <div class="step-body">
-      <p>Pour afficher une image, il faut d'abord qu'elle soit dans ton dossier <strong>Mon Site Web</strong>. Voici la marche à suivre :</p>
+      <p>Pour afficher une image dans ta page, il faut d'abord l'importer dans ton projet Capytale. Voici la marche à suivre en trois temps :</p>
 
-      <ol>
-        <li>Trouve une image libre de droits (voir ci-dessous).</li>
-        <li>Fais un <em>clic droit → Enregistrer l'image sous…</em></li>
-        <li>Enregistre-la directement dans le dossier <strong>Mon Site Web</strong>.</li>
-        <li>Donne-lui un nom simple, sans espaces ni accents : par exemple <strong>photo.jpg</strong></li>
-        <li><strong>Note l'adresse du site source</strong> — tu en auras besoin pour citer l'origine.</li>
-      </ol>
+      <div class="box box-info" style="margin-bottom:1rem;">
+        <strong>⬇️ Étape 1 — Télécharger l'image sur ta session</strong>
+        <ol style="margin:.6rem 0 0 1.2rem; line-height:2.2;">
+          <li>Trouve une image libre de droits (voir plus bas).</li>
+          <li>Fais un <em>clic droit → Enregistrer l'image sous…</em> dans ton dossier <strong>Documents</strong> ou <strong>Téléchargements</strong>.</li>
+          <li>Donne-lui un nom simple, <strong>sans espaces ni accents</strong> : <code style="font-family:'Space Mono',monospace; font-size:.82rem;">photo.jpg</code>, <code style="font-family:'Space Mono',monospace; font-size:.82rem;">requin.png</code>…</li>
+        </ol>
+      </div>
+
+      <div class="box box-info" style="margin-bottom:1rem;">
+        <strong>🔤 C'est quoi une extension ?</strong>
+        L'extension, c'est la partie du nom après le dernier point : <strong>.jpg</strong>, <strong>.png</strong>, <strong>.gif</strong>… Elle dit au navigateur de quel type de fichier il s'agit. Quand tu renommes l'image, ne touche jamais à l'extension — change seulement ce qu'il y a avant le point.
+        <br><br>
+        <code style="font-family:'Space Mono',monospace; font-size:.82rem;">Mon Image Vacances.jpg</code> → <code style="font-family:'Space Mono',monospace; font-size:.82rem;">vacances.jpg</code> ✓<br>
+        <code style="font-family:'Space Mono',monospace; font-size:.82rem;">vacances</code> (sans extension) → le navigateur ne saura plus ce que c'est ✗
+      </div>
+
+      <div class="box box-info" style="margin-bottom:1rem;">
+        <strong>⬆️ Étape 2 — Importer l'image dans Capytale</strong>
+        <ol style="margin:.6rem 0 0 1.2rem; line-height:2.2;">
+          <li>Dans Capytale, clique sur le <strong>bouton avec une flèche vers le haut</strong> (importer des fichiers) dans la barre latérale.</li>
+          <li>Sélectionne ton image depuis Documents ou Téléchargements.</li>
+          <li>Elle apparaît maintenant dans les fichiers de ton projet, au même niveau que ton fichier HTML.</li>
+        </ol>
+      </div>
 
       <div class="box box-warn">
         <strong>⚠️ Attention aux espaces dans les noms de fichiers !</strong>
-        Un nom comme « ma photo.jpg » peut causer des problèmes. Utilise toujours des noms sans espaces : <strong>ma_photo.jpg</strong> ou <strong>maphoto.jpg</strong>.
+        Un nom comme <code style="font-family:'Space Mono',monospace; font-size:.82rem;">ma photo.jpg</code> peut causer des problèmes. Utilise toujours des noms sans espaces : <strong>ma_photo.jpg</strong> ou <strong>maphoto.jpg</strong>.
       </div>
 
       <div class="box box-warn">
@@ -615,7 +644,8 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
         2. <strong>Citer obligatoirement la source</strong> sous l'image dans ta page HTML.
       </div>
 
-      <p>Ajoute cette balise dans ton <span class="tag">&lt;body&gt;</span>, <strong>avec la légende de source</strong> :</p>
+      <p><strong>Étape 3 — Écrire la balise avec le bon nom de fichier</strong></p>
+      <p>Maintenant que l'image est dans ton projet, ajoute cette balise dans ton <span class="tag">&lt;body&gt;</span> en remplaçant <code style="font-family:'Space Mono',monospace; font-size:.82rem;">photo.jpg</code> par le nom exact de ton fichier :</p>
 
       <pre><button class="copy-btn" onclick="copyCode(this)">Copier</button><code><span class="kw">&lt;img</span> <span class="at">src</span>=<span class="vl">"photo.jpg"</span> <span class="at">alt</span>=<span class="vl">"Description de l'image"</span> <span class="at">width</span>=<span class="vl">"400"</span><span class="kw">&gt;</span>
 <span class="kw">&lt;p&gt;</span><span class="tx">Source : Pixabay – https://pixabay.com/fr/photos/...</span><span class="kw">&lt;/p&gt;</span></code></pre>
@@ -651,12 +681,10 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
         Une image trouvée sur Internet appartient à quelqu'un. On ne vole pas. Tu dois <strong>citer impérativement la source</strong> sous chaque image dans ta page HTML — le nom du site et l'URL de la page où tu l'as trouvée.
       </div>
 
-      <div class="box box-info">
-        <strong>📂 Si l'image est dans un sous-dossier</strong>
-        Si tu crées un sous-dossier <em>images/</em> dans <em>Mon Site Web</em>, le chemin devient : <code>src="images/photo.jpg"</code>
+      <div class="box box-tip">
+        <strong>💾 Enregistrer sur Capytale</strong>
+        Clique sur le <strong>bouton orange « Enregistrer »</strong> de Capytale pour sauvegarder tes modifications. L'aperçu se met à jour automatiquement.
       </div>
-
-      <p>Sauvegarde (<strong>Ctrl+S</strong>), bascule sur le navigateur et recharge (<strong>F5</strong>).</p>
 
       <button class="done-btn" onclick="markDone(4)">✓ Étape terminée</button>
     </div>
@@ -712,7 +740,7 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
         Si tu renvoies vers des sites pour appuyer le contenu de ta page, c'est bien — cela montre d'où viennent tes informations. C'est une bonne pratique de citer ses sources, que ce soit pour les textes ou pour les images.
       </div>
 
-      <p>Sauvegarde (<strong>Ctrl+S</strong>), bascule sur le navigateur et recharge (<strong>F5</strong>). Clique sur ton lien pour vérifier qu'il fonctionne.</p>
+      <p>Clique sur ton lien dans l'aperçu pour vérifier qu'il fonctionne. N'oublie pas d'<strong>enregistrer</strong> (bouton orange Capytale).</p>
 
       <button class="done-btn" onclick="markDone(5)">✓ Étape terminée</button>
     </div>
@@ -798,7 +826,7 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
       <p>Ton site ne doit pas se résumer à une seule page. Tu vas créer une deuxième page qui contiendra deux choses importantes : un <strong>édito</strong> (pourquoi tu as choisi ce sujet) et une <strong>sitographie</strong> (les liens des sites que tu as consultés pour rédiger).</p>
 
       <p><strong>1 — Créer le fichier page2.html</strong></p>
-      <p>Dans Brackets, crée un nouveau fichier. Enregistre-le dans ton dossier <strong>Mon Site Web</strong> sous le nom <strong>page2.html</strong>. Tu sais déjà écrire le squelette HTML — fais-le depuis le début, sans copier-coller du squelette de la page 1. Change le <span class="tag">&lt;title&gt;</span> pour quelque chose comme "À propos – Mon Site".</p>
+      <p>Dans Capytale, crée un nouveau fichier HTML et nomme-le <strong>page2.html</strong>. Tu sais déjà écrire le squelette — fais-le depuis le début sans copier-coller depuis index.html. Enregistre (bouton orange).</p>
 
       <p><strong>2 — Rédiger l'édito et la sitographie</strong></p>
       <p>Dans le <span class="tag">&lt;body&gt;</span> de <strong>page2.html</strong>, tu sais déjà faire tout ce dont tu as besoin :</p>
@@ -907,7 +935,7 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
           &nbsp;&nbsp;title="..." allowfullscreen&gt;<br>
           &lt;/iframe&gt;
         </div>
-        <p style="font-size:.82rem; color:#8b90a8; line-height:1.55;">Modifie <code style="font-family:'Space Mono',monospace; font-size:.78rem;">width</code> et <code style="font-family:'Space Mono',monospace; font-size:.78rem;">height</code> pour changer la taille. Sauvegarde (<strong style="color:#e8eaf0;">Ctrl+S</strong>) puis recharge (<strong style="color:#e8eaf0;">F5</strong>).</p>
+        <p style="font-size:.82rem; color:#8b90a8; line-height:1.55;">Modifie <code style="font-family:'Space Mono',monospace; font-size:.78rem;">width</code> et <code style="font-family:'Space Mono',monospace; font-size:.78rem;">height</code> pour changer la taille. Enregistre (bouton orange Capytale) pour voir le résultat.</p>
       </div>
     </details>
 
@@ -989,9 +1017,9 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
         <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem; background:#21253a;">Au moins un &lt;a href="https://…"&gt; qui s'ouvre.</td>
       </tr>
       <tr>
-        <td style="padding:.45rem .9rem; color:#c9d1e0;">Fichier index.html dans Mon Site Web</td>
+        <td style="padding:.45rem .9rem; color:#c9d1e0;">Fichier index.html présent et enregistré</td>
         <td style="padding:.45rem .7rem; text-align:center; color:#5b8cff; font-weight:800; white-space:nowrap;">1 pt</td>
-        <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem;">Nom et dossier corrects.</td>
+        <td style="padding:.45rem .9rem; color:#8b90a8; font-size:.79rem;">Nom correct, projet bien enregistré.</td>
       </tr>
     </tbody>
   </table>
@@ -1052,7 +1080,7 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
   <span class="emoji">🎉</span>
   <h2>Félicitations !</h2>
   <p>Tu as créé ta première page web de A à Z. Tu connais maintenant les balises fondamentales du HTML.<br>
-  Ton fichier <strong>index.html</strong> est enregistré dans ton dossier <strong>Mon Site Web</strong> — tu peux l'ouvrir dans n'importe quel navigateur !</p>
+  Ton fichier <strong>index.html</strong> est enregistré dans ton projet Capytale — il est consultable et partageable depuis la plateforme !</p>
 </div>
 
 <footer>SNT · Chapitre : Création de page Web · Mis en page par une IA générative</footer>
@@ -1068,6 +1096,9 @@ Il structure le contenu d'une page web.</span><span class="kw">&lt;/p&gt;</span>
     } else {
       steps.forEach(s => { if (!s.classList.contains('done')) s.classList.remove('active'); });
       step.classList.add('active');
+      setTimeout(() => {
+        step.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
     }
   }
 
